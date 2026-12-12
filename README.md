@@ -14,8 +14,10 @@ Marketplace de seconde main en Côte d'Ivoire — projet FRIPERIE DE LUXE.
 - Projet : `jbzkejryejxjmtzlhdny`.
 - Tables métier : `profiles`, `products`, `offers`, `orders`, `notifications`, `favorites`.
 - La sécurité RLS est activée sur les six tables.
+- La base limite à trois offres par acheteur et par article, bloque l'auto-offre et génère les notifications d'offre côté serveur.
+- La base limite les annonces à cinq photos maximum. Le stockage accepte JPEG, PNG et WebP jusqu'à 5 Mo par fichier.
 - Les comptes nouvellement créés reçoivent le rôle acheteur par défaut.
-- Le passage au rôle vendeur doit être accordé par un administrateur ; l'auto-promotion a été désactivée.
+- Le passage au rôle vendeur doit être accordé par un administrateur ; l'auto-promotion a été désactivée. Une fonction RPC réservée aux administrateurs permet de valider ou retirer le rôle vendeur.
 - La fonction Edge `smooth-task` est désactivée fonctionnellement (réponse HTTP 410) et exige un JWT.
 
 ## Limites connues de la version actuelle
