@@ -574,13 +574,12 @@ function saveOrders(orders){
 }
 async function vd225PersistOrderForCurrentUser(order){
  if(!user?.id||!order?.supabase_id||!vd225AuthReady)return;
- let query=vd225Supabase.from("orders").update(vd225OrderPayload(order)).eq("id",order.supabase_id);
- if(order.sellerId===user.id)query=query.eq("seller_id",user.id);
- else if(order.buyerId===user.id)query=query.eq("buyer_id",user.id);
- else if(!(await vd225IsAdmin()))throw new Error("Vous n'êtes pas autorisé à modifier cette commande.");
- const {data,error}=await query.select("id").maybeSingle();
+ if(order.sellerId!==user.id&&order.buyerId!==user.id&&!(await vd225IsAdmin()))throw new Error("Vous n'êtes pas autorisé à modifier cette commande.");
+ const {data,error}=await vd225Supabase.rpc("vd225_update_order",{
+  p_order_id:order.supabase_id,p_payload:vd225OrderPayload(order)
+ });
  if(error)throw error;
- if(!data)throw new Error("Modification refusée par Supabase (droits ou commande introuvable).");
+ if(data!==true)throw new Error("La transition de commande n'a pas été confirmée par Supabase.");
 }
 async function vd225PersistAndNotify(order, title, message, recipientId){
  await vd225PersistOrderForCurrentUser(order);
@@ -997,8 +996,8 @@ function showSignUp(){
  openModal(`<h2>Créer mon compte</h2><p>Inscription gratuite sur VIDE DRESSING 225.</p>
  <div class="field"><label>Nom et prénom *</label><input id="newName" autocomplete="name" placeholder="Votre nom complet"></div>
  <div class="field"><label>Adresse e-mail *</label><input id="newEmail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
- <div class="field"><label>Téléphone *</label><input id="newPhone" type="tel" autocomplete="tel" placeholder="07 xx xx xx xx"></div> <div class="field"><label>Ville</label><input id="newCity" placeholder="Ex. Abidjan"></div>
- <div class="field"><label>Mot de passe (8 caractères minimum) *</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Choisissez un mot de passe"></div>
+ <div class="field"><label>Téléphone *</label><input id="newPhone" type="tel" autocomplete="tel" placeholder="07 xx xx xx xx"></div>
+ <div class="field"><label>Ville</label><input id="newCity" placeholder="Ex. Abidjan"></div> <div class="field"><label>Mot de passe (8 caractères minimum) *</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Choisissez un mot de passe"></div>
  <div class="field"><label>Je souhaite m'inscrire comme *</label><select id="newRole"><option value="buyer">Acheteur</option><option value="seller">Vendeur</option></select></div>
  <div class="notice">Un e-mail de confirmation peut être envoyé avant votre première connexion. Votre téléphone sera conservé dans votre profil.</div>
  <br><button class="btn" onclick="createAccount()">Créer mon compte</button>
