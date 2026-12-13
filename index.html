@@ -1317,11 +1317,8 @@ async function adminOrderAction(id,status){
    if(status==="delivered")await vd225NotifyOnline(recipientId,"Colis livré","La commande "+o.productTitle+" a été marquée comme livrée.",o.supabase_id);
    if(status==="refunded")await vd225NotifyOnline(recipientId,"Remboursement traité","Le remboursement de la commande "+o.productTitle+" a été marqué comme effectué.",o.supabase_id);
   }
-  if((status==="paid"||status==="refunded")&&o.productSupabaseId){
-   const nextProductStatus=status==="paid"?"sold":"available";
-   const {error}=await vd225Supabase.from("products").update({status:nextProductStatus}).eq("id",o.productSupabaseId);
-   if(error)throw error;
-  }
+  // Le RPC vd225_update_order gère lui-même le stock : réservé jusqu'à la livraison,
+  // disponible après remboursement. Ne pas marquer l'article vendu dès le paiement.
  }catch(error){
   o.status=previousStatus;
   alert("L'action administrative n'a pas été enregistrée dans Supabase : "+error.message);
