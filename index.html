@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4efe7">
+<title>VIDE DRESSING 225</title>
+<style>
+:root{--ink:#171717;--muted:#77736d;--paper:#faf8f4;--sand:#e9dfd1;--beige:#c9b69e;--line:#e8e2d9;--white:#fff;--green:#315b45;--red:#a33b32}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+ .seller-publish-btn{display:none}
+body.seller-theme .seller-publish-btn{display:inline-block}
+.my-orders-btn{display:none}
+.connected .my-orders-btn{display:inline-block}
+body.seller-theme{--ink:#174b32;--muted:#587565;--paper:#f2f8f3;--sand:#dcecdf;--beige:#8db59a;--line:#d7e7da;--green:#237447}
+body.seller-theme header{background:#f2f8f3ee}
+body.seller-theme .hero{background:#dcecdf}
+body.seller-theme .btn:not(.light){background:#237447}
+body.seller-theme .chip.active,body.seller-theme .tab.active{background:#237447;border-color:#237447;color:#fff}
+body.seller-theme .notice{background:#e5f1e7;color:#315b45}
+body.admin-theme{--ink:#8f2525;--muted:#806060;--paper:#fff5f5;--sand:#f2dede;--beige:#c88b8b;--line:#efdada;--green:#8f2525}
+body.admin-theme header{background:#fff5f5ee}
+body.admin-theme .hero{background:#f2dede}
+body.admin-theme .btn:not(.light){background:#a52d2d}
+body.admin-theme .chip.active,body.admin-theme .tab.active{background:#a52d2d;border-color:#a52d2d;color:#fff}
+body.admin-theme .notice{background:#f8e6e6;color:#812828}
+
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:10;background:#faf8f4ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px;white-space:nowrap}.logo span{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:600}
+.search{flex:1;position:relative}.search input{width:100%;padding:12px 15px 12px 40px;border:1px solid var(--line);border-radius:30px;background:white;outline:none}.search:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:23px;color:#777}
+.nav{display:flex;gap:8px;align-items:center}.offer-summary{line-height:1.7;margin:14px 0 18px}.offer-modal .field{margin:16px 0}.offer-modal input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}.offer-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}.offer-actions .btn{min-width:145px}.offer-actions button{cursor:pointer}
+.btn{padding:10px 15px;border-radius:24px;background:var(--ink);color:white;font-weight:700}.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}.btn.beige{background:var(--sand);color:var(--ink)}.btn.small{padding:7px 11px;font-size:13px}
+main{max-width:1180px;margin:25px auto;padding:0 22px}
+.hero{background:#e9dfd1;border-radius:24px;min-height:235px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.03;margin:0 0 14px;max-width:580px;letter-spacing:-2px}.hero p{color:#514b44;max-width:470px;margin:0 0 22px}.hero-art{font-size:100px;opacity:.8;transform:rotate(-8deg);padding:10px 45px}
+.categories{display:flex;gap:9px;overflow:auto;padding:20px 0}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:25px;padding:9px 15px}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:12px 0}.section-head h2{font-size:25px;margin:0}.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}.filters{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;height:max-content}.filters h3{margin:0 0 15px}.field{display:block;margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;outline-color:var(--beige)}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;position:relative}.photo{height:205px;background:linear-gradient(135deg,#e8dfd3,#cbbba7);display:flex;align-items:center;justify-content:center;font-size:60px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.heart{position:absolute;right:10px;top:10px;background:#ffffffdf;border-radius:50%;width:34px;height:34px;font-size:18px}.card-body{padding:12px}.price{font-weight:800;font-size:17px}.product-title{margin:4px 0;color:#393632}.meta{font-size:12px;color:var(--muted)}.card-actions{display:flex;gap:7px;margin-top:10px}.card-actions button{flex:1}
+.empty{background:white;border:1px dashed var(--beige);border-radius:15px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.modal-back{position:fixed;inset:0;background:#0008;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}.modal{background:white;border-radius:18px;width:min(600px,100%);max-height:90vh;overflow:auto;padding:22px;position:relative}.modal h2{margin-top:0}.close{position:absolute;right:15px;top:12px;background:#f2eee8;border-radius:50%;width:32px;height:32px;font-size:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.notice{background:#f4efe7;border-radius:10px;padding:12px;font-size:13px;color:#5d554b}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab{background:#f2eee8;padding:8px 12px;border-radius:20px}.tab.active{background:#171717;color:white}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:11px 0}.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#f4efe7}
+@media(max-width:850px){.top{flex-wrap:wrap}.search{order:3;flex-basis:100%}.layout{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.filters h3{grid-column:1/-1}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{font-size:70px;padding:0}}
+@media(max-width:520px){.top{padding:12px 14px;gap:10px}
+
+@media(max-width:520px){
+ .card-actions{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:7px;align-items:stretch}
+ .card-actions button{width:100%;min-width:0;min-height:44px;padding:8px 5px!important;border-radius:12px!important;font-size:12px!important;line-height:1.2;white-space:normal;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+ .card-actions button:last-child{grid-column:1/-1}
+}
+.logo{font-size:17px}.nav{margin-left:auto}.nav .optional{display:none}main{padding:0 14px;margin-top:15px}.hero{padding:25px 22px;min-height:210px}.hero-art{display:none}.products{gap:10px}.photo{height:160px}.card-body{padding:10px}.filters{grid-template-columns:1fr 1fr}.section-head h2{font-size:21px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+
+/* Tableau de bord Ventes / Achats inspiré du modèle fourni */
+.market-main-tabs{display:flex;border-bottom:1px solid #ddd;margin:0 -8px 18px}
+.market-main-tabs button{flex:1;background:transparent;border:0;border-bottom:4px solid transparent;padding:12px 6px;font-size:18px;color:#777}
+.market-main-tabs button.selected{color:#171717;border-bottom-color:#087d7d}
+.market-order-list{margin:12px -8px}
+.market-order-card{display:flex;align-items:center;gap:13px;padding:15px 8px;border-bottom:1px solid #ddd;cursor:pointer;min-height:112px}
+.market-order-image{width:86px;height:94px;flex:0 0 86px;border-radius:10px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:32px}
+.market-order-image img{width:100%;height:100%;object-fit:cover}
+.market-order-info{flex:1;min-width:0}
+.market-order-info strong{display:block;font-size:17px;line-height:1.25;margin-bottom:5px}
+.market-order-price{font-size:16px;color:#777;margin-bottom:3px}
+.market-order-status{font-size:15px;line-height:1.3;color:#777}
+.market-order-arrow{font-size:34px;color:#777;padding:0 5px}
+.detail-product-image{height:220px;background:#f1f1f1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:44px}
+.detail-product-image img{width:100%;height:100%;object-fit:contain}
+
+.admin-nav{border-color:#315b45;color:#315b45;font-weight:800}
+@media(max-width:520px){.nav .admin-nav{display:inline-flex;font-size:11px;padding:7px 9px}}
+.profile-heading{display:flex;align-items:center;gap:13px;padding:5px 0 16px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.profile-avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;overflow:hidden;background:#eee;border:2px solid #e5ded4;display:flex;align-items:center;justify-content:center;font-size:30px}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-heading-label{font-size:12px;color:var(--muted);margin-bottom:3px}
+.notification-button{margin:4px 0 12px;border-color:#d8cbb9}
+.connected .nav .auth-hide{display:none!important}
+.connected-only{display:none!important}
+.connected .connected-only{display:inline-flex!important}
+.connected .guest-only{display:none!important}
+.notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:20px;background:#a33b32;color:#fff;font-size:11px;margin-left:4px;padding:0 5px}
+
+@media(max-width:520px){
+ body.seller-theme .card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.seller-theme .card-actions button{width:100%;min-width:0;min-height:46px;padding:9px 6px!important;font-size:13px!important;line-height:1.15;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;display:flex;align-items:center;justify-content:center}
+}
+
+.market-main-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.market-main-tabs button{min-width:0;padding:11px 5px;font-size:14px;white-space:nowrap}
+.offer-inbox-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.offer-inbox-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.offer-inbox-prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.offer-inbox-prices>div{background:#f5f1e9;border-radius:10px;padding:10px;font-size:12px;color:var(--muted)}
+.offer-inbox-prices strong{display:block;color:var(--ink);font-size:15px;margin-top:4px}
+.offer-inbox-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.offer-inbox-actions button{min-width:0;padding:10px 5px;font-size:13px;white-space:normal}
+@media(max-width:520px){.market-main-tabs button{font-size:12px}.offer-inbox-actions{grid-template-columns:1fr 1fr}}
+<style>.product-offer-badge{display:inline-flex;align-items:center;margin:8px 0;padding:7px 10px;border-radius:20px;background:#fff0c2;color:#785400;font-size:12px;font-weight:700}
+.card.has-pending-offer{border:3px solid #e11d2e!important;outline:2px solid rgba(225,29,46,.18);outline-offset:1px;box-shadow:0 0 0 3px rgba(225,29,46,.12)!important}
+.card.has-pending-offer .product-offer-badge{background:#e11d2e;color:#fff;font-weight:800}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <button class="btn light small guest-only" onclick="showSignIn()">Se connecter</button>
+  <button class="btn light small connected-only" onclick="logout()">Se déconnecter</button>
+  <div class="logo">VIDE DRESSING 225<span>LA MODE A UNE SECONDE VIE</span></div>
+  <div class="search"><input id="search" placeholder="Rechercher un article, une marque..." oninput="render()"></div>
+  <nav class="nav">
+    <button class="btn light small optional" onclick="showFavorites()">♡ Favoris <span id="favCount">0</span></button>
+    <button class="btn light small auth-hide" onclick="openAccount()">Mon compte</button>
+    <button class="btn light small auth-hide" onclick="openSellerTab()">Espace vendeur</button>
+    <button class="btn light small admin-nav auth-hide" onclick="adminLogin()">Espace administrateur</button>
+    <button class="btn small auth-hide" onclick="openSell()">＋ Vendre</button>
+  </nav>
+</div></header>
+<main>
+  <section class="hero">
+    <div><div class="muted" style="letter-spacing:2px;font-weight:bold;margin-bottom:10px">VIDE DRESSING • CÔTE D'IVOIRE</div>
+      <h1>Je ne le porte plus,<br>je le vends pour me faire de la place.</h1>
+      <p>Achète et vends des vêtements, chaussures et accessoires près de chez toi. Des bonnes affaires, une seconde vie.</p>
+      <div class="hero-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Découvrir les articles</button>
+        <button class="btn my-orders-btn" onclick="myOrders()">Voir mes commandes</button>
+        <button class="btn seller-publish-btn" onclick="openSell()">＋ Insérer un nouvel article</button>
+      </div>
+    </div><div class="hero-art">♧</div>
+  </section>
+  <div class="categories" id="categories">
+    <button class="chip active" onclick="setCategory('Tous',this)">Tout voir</button>
+    <button class="chip" onclick="setCategory('Vêtements',this)">Vêtements</button>
+    <button class="chip" onclick="setCategory('Chaussures',this)">Chaussures</button>
+    <button class="chip" onclick="setCategory('Sacs',this)">Sacs</button>
+    <button class="chip" onclick="setCategory('Accessoires',this)">Accessoires</button>
+    <button class="chip" onclick="setCategory('Maison',this)">Maison</button>
+  </div>
+  <div class="section-head" id="catalogue"><div><h2>Les dernières trouvailles</h2><div class="muted" id="resultCount">Articles disponibles</div></div><span class="muted">Prix en FCFA</span></div>
+  <div class="layout">
+    <aside class="filters">
+      <h3>Filtrer les articles</h3>
+      <div class="field"><label>Catégorie</label><select id="filterCat" onchange="render()"><option value="">Toutes</option><option>Vêtements</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Maison</option></select></div>
+      <div class="field"><label>État</label><select id="filterState" onchange="render()"><option value="">Tous les états</option><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Très bon état</option><option>Bon état</option></select></div>
+      <div class="field"><label>Prix maximum (FCFA)</label><input type="number" id="maxPrice" placeholder="Ex. 25000" oninput="render()"></div>
+      <div class="field"><label>Ville</label><select id="filterCity" onchange="render()"><option value="">Toutes les villes</option><option>Abidjan</option><option>Bouaké</option><option>Yamoussoukro</option><option>Daloa</option><option>Korhogo</option><option>Autre</option></select></div>
+      <button class="btn light small" onclick="resetFilters()">Effacer les filtres</button>
+    </aside>
+    <section class="products" id="products"></section>
+  </div>
+</main>
+<footer><strong>VIDE DRESSING 225</strong> · Marketplace de seconde main en Côte d'Ivoire<br>Prototype de test — les paiements et livraisons sont simulés.</footer>
+
+<div class="modal-back" id="modalBack" onclick="backdropClose(event)"><div class="modal" id="modal"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const VD225_SUPABASE_URL="https://jbzkejryejxjmtzlhdny.supabase.co";
+const VD225_SUPABASE_KEY="sb_publishable_eXqVYheFBrYF86aJkNjASg_a1NH5ZTB";
+const vd225Supabase=window.supabase.createClient(VD225_SUPABASE_URL,VD225_SUPABASE_KEY);
+let vd225AuthReady=false;
+async function vd225LoadProfile(authUser){
+ let {data,error}=await vd225Supabase.from("profiles").select("*").eq("id",authUser.id).maybeSingle();
+ if(error) throw error;
+ if(!data) throw new Error("Profil non trouvé. Vérifiez que le script SQL de création des profils a bien été exécuté.");
+ if(authUser.user_metadata?.requested_role==="seller"&&data.role==="buyer"){
+  const promoted=await vd225Supabase.rpc("become_seller");
+  if(promoted.error) throw promoted.error;
+  const refreshed=await vd225Supabase.from("profiles").select("*").eq("id",authUser.id).single();
+  if(refreshed.error) throw refreshed.error;
+  data=refreshed.data;
+ }
+ user={id:authUser.id,name:data.full_name||authUser.user_metadata?.full_name||"Utilisateur",email:authUser.email||"",phone:data.phone||authUser.user_metadata?.phone||"",city:data.city||authUser.user_metadata?.city||"Abidjan",role:data.role||"buyer",profilePhoto:data.avatar_url||""};
+ sellerStatus=user.role==="seller"?"approved":"none";
+ save();syncAuthNav();
+}
+async function vd225InitAuth(){
+ try{
+  const {data,error}=await vd225Supabase.auth.getSession(); if(error)throw error;
+  if(data.session) await vd225LoadProfile(data.session.user);
+  vd225AuthReady=true;
+  if(data.session){try{await vd225SyncProducts();await vd225SyncOffers();await vd225SyncOrders();await vd225SyncFavorites();await vd225SyncNotifications()}catch(e){console.error("Synchronisation des données:",e)}}
+  render();
+  vd225Supabase.auth.onAuthStateChange(async(event,session)=>{
+   if(session){try{await vd225LoadProfile(session.user);await vd225SyncProducts();await vd225SyncOffers();await vd225SyncOrders();await vd225SyncFavorites();await vd225SyncNotifications()}catch(e){console.error(e)}
+    if(event==="PASSWORD_RECOVERY")setTimeout(showUpdatePassword,250);
+   }
+   else{user=null;sellerStatus="none";save();syncAuthNav()}
+  });
+ }catch(e){console.error("Supabase Auth:",e);alert("Connexion Supabase : "+(e.message||"erreur"))}
+}
+
+vd225InitAuth();
+
+// --- Synchronisation en ligne des produits (première étape de la migration) ---
+function vd225ProductFromRow(row){
+ const extra=row.extra||{};
+ const imgs=Array.isArray(row.images)?row.images:[];
+ return {
+  id:extra.local_id||row.id, supabase_id:row.id,
+  title:row.title||"", brand:row.brand||"Sans marque", category:row.category||"Vêtements",
+  state:row.item_state||"Bon état", price:Number(row.price||0), city:row.city||"",
+  seller:extra.seller_name||"Vendeur", sellerPhone:extra.seller_phone||"",
+  sellerId:row.seller_id, desc:row.description||"", emoji:"🛍️",
+  images:imgs, image:imgs[0]||null, approved:row.status==="available"
+ };
+}
+async function vd225UploadProductImages(images, productLocalId){
+ const urls=[];
+ for(let i=0;i<images.length;i++){
+  const src=images[i];
+  if(typeof src==="string"&&src.startsWith("https://")){urls.push(src);continue;}
+  if(typeof src!=="string"||!src.startsWith("data:image/"))continue;
+  const parts=src.split(",");
+  const mime=(parts[0].match(/data:(.*?);base64/)||[])[1]||"image/jpeg";
+  const binary=atob(parts[1]), bytes=new Uint8Array(binary.length);
+  for(let j=0;j<binary.length;j++)bytes[j]=binary.charCodeAt(j);
+  const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
+  const filePath=user.id+"/"+productLocalId+"/"+Date.now()+"_"+i+"."+ext;
+  const {error}=await vd225Supabase.storage.from("vd225-images").upload(filePath,bytes,{contentType:mime,upsert:true});
+  if(error)throw error;
+  const {data}=vd225Supabase.storage.from("vd225-images").getPublicUrl(filePath);
+  urls.push(data.publicUrl);
+ }
+ return urls;
+}
+async function vd225SaveProductOnline(product){
+ if(!user?.id||!vd225AuthReady)throw new Error("Connectez-vous avec votre compte vendeur avant de publier.");
+ if(user.role!=="seller")throw new Error("Votre compte doit être activé comme vendeur.");
+ const images=await vd225UploadProductImages(product.images|| (product.image?[product.image]:[]),product.id);
+ const payload={
+  seller_id:user.id,title:product.title,description:product.desc||"",price:Number(product.price),
+  brand:product.brand||"Sans marque",category:product.category||"Vêtements",
+  item_state:product.state||"Bon état",city:product.city||user.city||"",
+  images, status:"available",
+  extra:{local_id:String(product.id),seller_name:user.name||"",seller_phone:user.phone||""}
+ };
+ let query=vd225Supabase.from("products");
+ let result;
+ if(product.supabase_id){
+  result=await query.update(payload).eq("id",product.supabase_id).select("*").single();
+ }else{
+  result=await query.insert(payload).select("*").single();
+ }
+ if(result.error)throw result.error;
+ return vd225ProductFromRow(result.data);
+}
+async function vd225SyncProducts(){
+ if(!user?.id||!vd225AuthReady)return;
+ const {data,error}=await vd225Supabase.from("products").select("*").eq("status","available").order("created_at",{ascending:false});
+ if(error)throw error;
+ const remote=(data||[]).map(vd225ProductFromRow);
+ const remoteIds=new Set(remote.map(p=>String(p.id)));
+ // Les annonces distantes remplacent leurs copies locales, les annonces de démonstration restent visibles.
+ const demos=items.filter(p=>!p.supabase_id&&!p.sellerId);
+ const localOwned=items.filter(p=>p.supabase_id&& !remoteIds.has(String(p.id)));
+ items=[...remote,...demos,...localOwned];
+ save();render();
+}
+
+// --- Synchronisation des offres entre acheteurs et vendeurs ---
+function vd225OfferFromRow(row, product){
+ return {
+  id:Date.now()+Math.floor(Math.random()*100000), supabase_id:row.id,
+  productId:product?.id||row.product_id, productTitle:product?.title||"Article",
+  productImage:product?.image||"", listedPrice:product?.price||0, amount:Number(row.amount),
+  buyerName:row.buyer_id===user?.id?(user.name||"Acheteur"):"Acheteur",
+  buyerPhone:"", buyerId:row.buyer_id, seller:product?.seller||"Vendeur",
+  sellerPhone:product?.sellerPhone||"", sellerId:row.seller_id,
+  status:row.status, date:new Date(row.created_at).toLocaleString("fr-FR"),
+  answeredAt:row.answered_at?new Date(row.answered_at).toLocaleString("fr-FR"):""
+ };
+}
+async function vd225SyncOffers(){
+ if(!user?.id)return;
+ const [asBuyer,asSeller]=await Promise.all([
+  vd225Supabase.from("offers").select("*").eq("buyer_id",user.id).order("created_at",{ascending:false}),
+  vd225Supabase.from("offers").select("*").eq("seller_id",user.id).order("created_at",{ascending:false})
+ ]);
+ if(asBuyer.error)throw asBuyer.error;
+ if(asSeller.error)throw asSeller.error;
+ const rows=[...(asBuyer.data||[]),...(asSeller.data||[])];
+ const unique=[...new Map(rows.map(r=>[r.id,r])).values()];
+ const mapped=unique.map(row=>{
+  const product=items.find(p=>String(p.supabase_id)===String(row.product_id));
+  return vd225OfferFromRow(row,product);
+ });
+ // Garder les anciennes offres locales qui ne sont pas encore associées à une ligne distante.
+ const legacy=offersCache.filter(o=>!o.supabase_id);
+ offersCache=[...mapped,...legacy];
+ await saveOffers(offersCache);
+}
+async function vd225CreateOfferOnline(product, amount){
+ if(!user?.id||!product?.supabase_id||!product?.sellerId)throw new Error("Cet article n'est pas encore disponible dans la base en ligne. Actualisez le catalogue ou choisissez un article publié par un vendeur connecté.");
+ const {data,error}=await vd225Supabase.from("offers").insert({
+  product_id:product.supabase_id,buyer_id:user.id,seller_id:product.sellerId,amount,status:"pending"
+ }).select("*").single();
+ if(error)throw error;
+ const mapped=vd225OfferFromRow(data,product);
+ offersCache.unshift(mapped);
+ await saveOffers(offersCache);
+ return mapped;
+}
+async function vd225UpdateOfferOnline(offer,status){
+ if(!offer.supabase_id)return;
+ const {data,error}=await vd225Supabase.from("offers").update({
+  status,answered_at:new Date().toISOString()
+ }).eq("id",offer.supabase_id).eq("seller_id",user.id).eq("status","pending").select("*").maybeSingle();
+ if(error)throw error;
+ if(!data)throw new Error("Cette offre a déjà été traitée ou ne vous appartient pas.");
+}
+const seed=[
+{id:1,title:"Polo classique",brand:"Lacoste",category:"Vêtements",state:"Très bon état",price:12000,city:"Abidjan",seller:"Awa",emoji:"👕",desc:"Polo propre, peu porté. Taille M.",approved:true},
+{id:2,title:"Baskets blanches",brand:"Adidas",category:"Chaussures",state:"Bon état",price:18000,city:"Bouaké",seller:"Kader",emoji:"👟",desc:"Baskets confortables, quelques traces d'usage.",approved:true},
+{id:3,title:"Sac à main beige",brand:"Sans marque",category:"Sacs",state:"Neuf sans étiquette",price:9000,city:"Yamoussoukro",seller:"Mariam",emoji:"👜",desc:"Sac élégant, jamais utilisé.",approved:true},
+{id:4,title:"Chemise en lin",brand:"Zara",category:"Vêtements",state:"Très bon état",price:7500,city:"Abidjan",seller:"Serge",emoji:"👔",desc:"Chemise légère, taille L.",approved:true},
+{id:5,title:"Montre élégante",brand:"Casio",category:"Accessoires",state:"Bon état",price:15000,city:"Daloa",seller:"Fatou",emoji:"⌚",desc:"Montre fonctionnelle.",approved:true},
+{id:6,title:"Veste en jean",brand:"Levi's",category:"Vêtements",state:"Neuf avec étiquette",price:25000,city:"Korhogo",seller:"Yao",emoji:"🧥",desc:"Veste en jean, taille S.",approved:true}
+];
+let items=JSON.parse(localStorage.getItem("vd225_items")||"null")||seed;
+let favorites=JSON.parse(localStorage.getItem("vd225_favs")||"[]");
+let currentCategory="Tous",favoriteMode=false;
+let sellerHomeView=1;
+let sellerStatus=localStorage.getItem("vd225_seller")||"none";
+let user=JSON.parse(localStorage.getItem("vd225_user")||"null");
+let adminAuthenticated=false;
+if(sellerStatus==="pending"){sellerStatus="approved";if(user)user.role="seller";localStorage.setItem("vd225_seller","approved");localStorage.setItem("vd225_user",JSON.stringify(user));}
+function save(){localStorage.setItem("vd225_items",JSON.stringify(items));localStorage.setItem("vd225_favs",JSON.stringify(favorites));localStorage.setItem("vd225_seller",sellerStatus);localStorage.setItem("vd225_user",JSON.stringify(user));}
+function syncAuthNav(){
+ document.body.classList.toggle("connected",!!user);
+ document.body.classList.toggle("seller-theme",!!user&&user.role==="seller"&&!adminAuthenticated);
+ document.body.classList.toggle("admin-theme",!!adminAuthenticated);
+ updateSellerHomeTabs();
+}
+function updateSellerHomeTabs(){
+ const el=document.getElementById("categories");
+ if(!el)return;
+ if(user&&user.role==="seller"){
+  el.innerHTML=`<button class="chip ${sellerHomeView===1?"active":""}" onclick="sellerHomeTab(1)">1 · Mes articles publiés</button>
+  <button class="chip ${sellerHomeView===2?"active":""}" onclick="sellerHomeTab(2)">2 · Articles vendus</button>
+  <button class="chip ${sellerHomeView===3?"active":""}" onclick="sellerHomeTab(3)">3 · Articles expédiés</button>
+  <button class="chip ${sellerHomeView===4?"active":""}" onclick="sellerHomeTab(4)">4 · Articles finalisés</button>`;
+ }else{
+  el.innerHTML=`<button class="chip active" onclick="setCategory('Tous',this)">Tout voir</button>
+  <button class="chip" onclick="setCategory('Vêtements',this)">Vêtements</button>
+  <button class="chip" onclick="setCategory('Chaussures',this)">Chaussures</button>
+  <button class="chip" onclick="setCategory('Sacs',this)">Sacs</button>
+  <button class="chip" onclick="setCategory('Accessoires',this)">Accessoires</button>
+  <button class="chip" onclick="setCategory('Maison',this)">Maison</button>`;
+ }
+}
+function sellerHomeTab(n){
+ sellerHomeView=n;
+ updateSellerHomeTabs();
+ render();
+}
+syncAuthNav();
+function money(n){return Number(n).toLocaleString("fr-FR")+" FCFA"}
+function render(){
+ if(user&&user.role==="seller"){renderSellerHomeView();document.getElementById("favCount").textContent=favorites.length;return}
+ const filters=document.querySelector(".filters");if(filters)filters.style.display="";
+ const maxPriceField=document.getElementById("maxPrice")?.parentElement;
+ const cityField=document.getElementById("filterCity")?.parentElement;
+ if(maxPriceField)maxPriceField.style.display="";
+ if(cityField)cityField.style.display="";
+ document.getElementById("catalogue").querySelector("h2").textContent="Les dernières trouvailles";
+ const q=(document.getElementById("search").value||"").toLowerCase(),cat=document.getElementById("filterCat").value,state=document.getElementById("filterState").value,city=document.getElementById("filterCity").value,max=Number(document.getElementById("maxPrice").value)||Infinity;
+ let list=items.filter(p=>p.approved && p.status!=='sold' && (!user||user.role!=="seller"||(p.sellerPhone&&p.sellerPhone===user.phone)||(!p.sellerPhone&&p.seller===user.name)) && (!favoriteMode||favorites.includes(p.id)) && (currentCategory==="Tous"||p.category===currentCategory)&&(!cat||p.category===cat)&&(!state||p.state===state)&&(!city||p.city===city)&&p.price<=max&&[p.title,p.brand,p.category,p.city,p.seller].join(" ").toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><button class="heart" onclick="toggleFav(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button><div class="photo">${p.image?`<img src="${p.image}" alt="">`:p.emoji}</div><div class="card-body"><div class="price">${money(p.price)}</div><div class="product-title">${esc(p.title)}</div><div class="meta">${esc(p.brand)} · ${esc(p.state)}</div><div class="meta">${esc(p.city)} · Vendeur : ${esc(p.seller)}</div><div class="card-actions"><button class="btn light small" onclick="detail(${p.id})">Voir</button>${user?.role==="seller"?"":`<button class="btn light small" onclick="makeOffer(${p.id})">Faire une offre</button>`}<button class="btn small" onclick="buy(${p.id})">Acheter</button></div></div></article>`).join(""):`<div class="empty">Aucun article ne correspond à votre recherche.<br>Essayez d'autres filtres ou revenez plus tard.</div>`;
+ document.getElementById("resultCount").textContent=list.length+" article(s) affiché(s)";
+ document.getElementById("favCount").textContent=favorites.length;
+}
+function renderSellerHomeView(){
+ const maxPriceField=document.getElementById("maxPrice")?.parentElement;
+ const cityField=document.getElementById("filterCity")?.parentElement;
+ if(maxPriceField)maxPriceField.style.display="none";
+ if(cityField)cityField.style.display="none";
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ const myOrders=getOrders().filter(o=>o.buyerPhone===user.phone||o.buyerName===user.name).sort((a,b)=>b.id-a.id);
+ const mySales=getOrders().filter(o=>o.sellerPhone===user.phone||(!o.sellerPhone&&o.seller===user.name)).sort((a,b)=>b.id-a.id);
+ let html="",count=0,title="";
+ if(sellerHomeView===1){
+  title="Mes articles publiés";
+  const mine=items.filter(p=>(p.sellerPhone&&p.sellerPhone===user.phone)||(!p.sellerPhone&&p.seller===user.name))
+   .filter(p=>[p.title,p.brand,p.category,p.city].join(" ").toLowerCase().includes(q));
+  count=mine.length;
+  html=mine.length?mine.map(p=>`<article class="card ${getProductOffers(p.id).some(o=>o.status==="pending")?"has-pending-offer":""}"><div class="photo">${p.image?`<img src="${p.image}" alt="">`:p.emoji||"🛍️"}</div><div class="card-body"><div class="price">${money(p.price)}</div><div class="product-title">${esc(p.title)}</div><div class="meta">${esc(p.brand||"")} · ${esc(p.state||"")}</div><div class="meta">${esc(p.city||"")} · ${p.status==="sold"?"VENDU":"En vente"}</div>${productOfferBadge(p.id)}<div class="card-actions"><button class="btn light small" onclick="detail(${p.id})">Voir l'article</button><button class="btn light small" onclick="openProductForm(${p.id})">Modifier</button>${p.status==="sold"?'<span class="status">Vendu</span>':`<button class="btn light small" onclick="deleteProduct(${p.id})">Supprimer</button>`}</div></div></article>`).join(""):`<div class="empty">Vous n'avez pas encore publié d'article.</div>`;
+ }else{
+  let list=[],role="buyer";
+  if(sellerHomeView===2){title="Articles vendus";list=mySales;role="seller";}
+  if(sellerHomeView===3){title="Articles expédiés";list=mySales.filter(o=>["picked_up","delivered"].includes(o.status));role="seller";}
+  if(sellerHomeView===4){title="Articles finalisés";list=mySales.filter(o=>o.status==="accepted");role="seller";}
+  list=list.filter(o=>[o.productTitle,o.seller,o.buyerName,o.city].join(" ").toLowerCase().includes(q));
+  count=list.length;
+  html=list.length?`<div class="market-order-list">${list.map(o=>dashboardOrderCard(o,role)).join("")}</div>`:`<div class="empty">Aucun article dans cette rubrique pour le moment.</div>`;
+ }
+ document.getElementById("catalogue").querySelector("h2").textContent=title;
+ document.getElementById("resultCount").textContent=count+" article(s)";
+ document.getElementById("products").innerHTML=html;
+ const filters=document.querySelector(".filters");if(filters)filters.style.display=sellerHomeView===1?"":"none";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setCategory(c,b){currentCategory=c;favoriteMode=false;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
+function resetFilters(){["filterCat","filterState","filterCity","maxPrice"].forEach(id=>document.getElementById(id).value="");document.getElementById("search").value="";currentCategory="Tous";favoriteMode=false;document.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("active",i===0));render()}
+async function toggleFav(id){
+ const wasFavorite=favorites.includes(id);
+ const product=items.find(p=>p.id===id);
+ favorites=wasFavorite?favorites.filter(x=>x!==id):[...favorites,id];
+ save();render();
+ if(user?.id&&product?.supabase_id){
+  try{await vd225ToggleFavoriteOnline(product,!wasFavorite)}
+  catch(error){
+   favorites=wasFavorite?[...favorites,id]:favorites.filter(x=>x!==id);
+   save();render();
+   alert("Le favori n'a pas pu être synchronisé : "+error.message);
+  }
+ }
+}
+function showFavorites(){favoriteMode=true;currentCategory="Tous";render();document.getElementById("catalogue").scrollIntoView({behavior:"smooth"})}
+function openModal(content){document.getElementById("modalContent").innerHTML=content;document.getElementById("modalBack").style.display="flex"}
+function closeModal(){document.getElementById("modalBack").style.display="none"}
+function backdropClose(e){if(e.target.id==="modalBack")closeModal()}
+let currentOfferProductId=null;
+function isMyProduct(p){return !!(user&&p&&((p.sellerPhone&&p.sellerPhone===user.phone)||(!p.sellerPhone&&p.seller===user.name)))}
+function getProductOffers(productId){return getOffers().filter(o=>o.productId===productId&&(o.sellerPhone===user?.phone||(!o.sellerPhone&&o.seller===user?.name))).sort((a,b)=>b.id-a.id)}
+function productOfferBadge(productId){
+ const n=getProductOffers(productId).filter(o=>o.status==="pending").length;
+ return n?`<span class="product-offer-badge">🔔 ${n} offre${n>1?"s":""} à traiter</span>`:"";
+}
+async function detail(id){
+ await offersStorageReady;
+ const p=items.find(x=>x.id===id);if(!p)return;
+ if(isMyProduct(p)){
+  currentOfferProductId=p.id;
+  const offers=getProductOffers(p.id);
+  openModal(`<h2>${esc(p.title)}</h2><div class="photo" style="border-radius:12px;margin-bottom:15px">${p.image?`<img src="${p.image}">`:p.emoji}</div><h2>${money(p.price)}</h2><p>${esc(p.desc)}</p><p class="muted">${esc(p.brand)} · ${esc(p.category)} · ${esc(p.state)}</p><p>Ville : ${esc(p.city)}<br>Vendeur : ${esc(p.seller)}</p>${productOfferBadge(p.id)}<h3>Offres reçues sur cet article</h3>${offers.length?offers.map(o=>`<div class="offer-inbox-card"><div class="offer-inbox-head"><strong>${esc(o.buyerName)}</strong><span class="status">${o.status==="pending"?"En attente":o.status==="accepted"?"Acceptée":o.status==="rejected"?"Refusée":"Achat effectué"}</span></div><div class="offer-inbox-prices"><div>Proposition<strong>${money(o.amount)}</strong></div><div>Prix affiché<strong>${money(o.listedPrice)}</strong></div></div><div class="muted">${esc(o.date)}</div>${o.status==="pending"?`<div class="offer-inbox-actions"><button class="btn" onclick="answerOffer(${o.id},'accepted')">Accepter</button><button class="btn light" onclick="answerOffer(${o.id},'rejected')">Refuser</button></div>`:""}</div>`).join(""):"<p class='muted'>Aucune offre reçue pour cet article.</p>"}<button class="btn light" onclick="openProductForm(${p.id})">Modifier l'article</button><button class="btn light" onclick="sellerDashboard('Offres')">Toutes les offres</button>`);
+  return;
+ }
+ currentOfferProductId=null;
+ const accepted=acceptedOfferFor(p.id);
+ openModal(`<h2>${esc(p.title)}</h2><div class="photo" style="border-radius:12px;margin-bottom:15px">${p.image?`<img src="${p.image}">`:p.emoji}</div><h2>${money(accepted?accepted.amount:p.price)}</h2><p>${esc(p.desc)}</p><p class="muted">${esc(p.brand)} · ${esc(p.category)} · ${esc(p.state)}</p><p>Ville : ${esc(p.city)}<br>Vendeur : ${esc(p.seller)}</p>${accepted?`<div class="notice">🎉 Votre offre de <strong>${money(accepted.amount)}</strong> a été acceptée. Vous pouvez poursuivre votre achat à ce prix.</div>`:`<div class="notice">Prototype : contactez le vendeur via la messagerie qui sera ajoutée dans une prochaine version.</div>`}<br>${user?.role==="seller"?"":`${accepted?"":`<button class="btn light" onclick="makeOffer(${p.id})">Faire une offre au vendeur</button>`}`}<button class="btn" onclick="buy(${p.id}${accepted?","+accepted.id:""})">${accepted?"Finaliser mon achat":"Acheter cet article"}</button>`);
+}
+// Espace dédié aux offres : IndexedDB, séparé des photos et des autres données du catalogue.
+let offersCache=[];let offersDb=null;let offersStorageMode="initialisation";
+try{offersCache=JSON.parse(localStorage.getItem("vd225_offers")||"[]")}catch(e){offersCache=[]}
+const offersStorageReady=(function(){
+ return new Promise(resolve=>{
+  if(!("indexedDB" in window)){offersStorageMode="localStorage";resolve(false);return}
+  let req;
+  try{req=indexedDB.open("VD225_Offers_DB",1)}catch(e){offersStorageMode="localStorage";resolve(false);return}
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("offers"))db.createObjectStore("offers",{keyPath:"id"})};
+  req.onsuccess=()=>{
+   offersDb=req.result;
+   try{
+    const tx=offersDb.transaction("offers","readonly"),get=tx.objectStore("offers").getAll();
+    get.onsuccess=()=>{
+     const stored=get.result||[];
+     if(stored.length){const merged=new Map(stored.map(o=>[String(o.id),o]));offersCache.forEach(o=>{if(!merged.has(String(o.id)))merged.set(String(o.id),o)});offersCache=Array.from(merged.values()).sort((a,b)=>b.id-a.id)}
+     else if(offersCache.length){const write=offersDb.transaction("offers","readwrite");offersCache.forEach(o=>write.objectStore("offers").put(o))}
+     offersStorageMode="IndexedDB";resolve(true);
+    };
+    get.onerror=()=>{offersStorageMode="localStorage";resolve(false)};
+   }catch(e){offersStorageMode="localStorage";resolve(false)}
+  };
+  req.onerror=()=>{offersStorageMode="localStorage";resolve(false)};
+ });
+})();
+function getOffers(){return offersCache.slice()}
+function saveOffers(list){
+ offersCache=Array.isArray(list)?list.slice():[];
+ if(offersDb&&offersStorageMode==="IndexedDB"){
+  return new Promise((resolve,reject)=>{
+   try{const tx=offersDb.transaction("offers","readwrite"),store=tx.objectStore("offers");store.clear();offersCache.forEach(o=>store.put(o));tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error("Échec IndexedDB"));}
+   catch(e){reject(e)}
+  });
+ }
+ try{localStorage.setItem("vd225_offers",JSON.stringify(offersCache));return Promise.resolve(true)}
+ catch(e){return Promise.reject(e)}
+}
+async function makeOffer(productId){
+ await offersStorageReady;
+ const p=items.find(x=>x.id===productId);if(!p)return;
+ if(!user){openAccount();return}
+ if((user.id&&user.id===p.sellerId)||(user.phone&&user.phone===p.sellerPhone)){alert("Vous ne pouvez pas faire une offre sur votre propre article.");return}
+ const mine=getOffers().filter(o=>o.productId===p.id&&((user.id&&o.buyerId===user.id)||(user.phone&&o.buyerPhone===user.phone)||(!user.phone&&o.buyerName===user.name)));
+ if(mine.length>=3){alert("Vous avez déjà atteint la limite de 3 propositions pour cet article.");return}
+ openModal(`<div class="offer-modal"><h2>Faire une offre</h2><div class="notice offer-summary"><strong>${esc(p.title)}</strong><br>Prix affiché : <strong>${money(p.price)}</strong><br>Propositions utilisées : ${mine.length}/3</div><div class="field"><label for="offerAmount">Votre proposition (FCFA)</label><input id="offerAmount" type="number" min="100" max="${p.price}" placeholder="Saisissez votre montant"></div><p class="muted">Vous disposez de ${3-mine.length} proposition(s) restante(s) pour cet article. Le vendeur pourra accepter ou refuser votre offre. Vous pourrez acheter au prix proposé uniquement après son acceptation.</p><div class="offer-actions"><button class="btn light" onclick="closeModal()">Annuler</button><button class="btn" onclick="submitOffer(${p.id})">Envoyer la proposition</button></div></div>`);
+}
+async function submitOffer(productId){
+ await offersStorageReady;
+ const p=items.find(x=>x.id===productId),amount=Number(document.getElementById("offerAmount").value),message="";
+ const mine=getOffers().filter(o=>o.productId===productId&&((user.id&&o.buyerId===user.id)||(user.phone&&o.buyerPhone===user.phone)||(!user.phone&&o.buyerName===user.name)));
+ if(mine.length>=3){alert("Limite atteinte : vous ne pouvez pas dépasser 3 propositions pour cet article.");return}
+ if(!p||!amount||amount<100||amount>p.price){alert("Proposez un montant valide, inférieur ou égal au prix affiché.");return}
+ const offer={id:Date.now(),productId:p.id,productTitle:p.title,productImage:p.image||"",listedPrice:p.price,amount,message,buyerName:user.name,buyerPhone:user.phone||"",seller:p.seller,sellerPhone:p.sellerPhone||"",status:"pending",date:new Date().toLocaleString("fr-FR")};
+ try{
+  if(user?.id){
+   const onlineOffer=await vd225CreateOfferOnline(p,amount);
+   Object.assign(offer,onlineOffer);
+  }
+  const list=getOffers();if(!list.some(x=>x.supabase_id&&x.supabase_id===offer.supabase_id))list.unshift(offer);await saveOffers(list);
+  const sellerKey=p.sellerPhone?"user_"+String(p.sellerPhone).replace(/\\s+/g,""):"user_name_"+String(p.seller||"").trim().toLowerCase();
+  addNotification(sellerKey,"Nouvelle offre reçue",user.name+" propose "+money(amount)+" pour "+p.title+".",null,offer.id);
+  if(user?.id&&p.sellerId){
+   const {error:notifError}=await vd225Supabase.from("notifications").insert({user_id:p.sellerId,title:"Nouvelle offre reçue",message:user.name+" propose "+money(amount)+" pour "+p.title+".",related_offer_id:offer.supabase_id});
+   if(notifError)console.warn("Notification en ligne non enregistrée:",notifError.message);
+  }
+  notifyAdmin("Nouvelle offre",user.name+" a fait une offre sur "+p.title+".",offer.id);
+  openModal(`<h2>Offre envoyée</h2><div class="notice">Votre proposition de ${money(amount)} a été enregistrée et transmise au vendeur. Il pourra l'accepter ou la refuser depuis son espace vendeur.</div><button class="btn" onclick="myOrders()">Voir mes achats</button>`);
+ }catch(error){console.error(error);alert("L'offre n'a pas pu être enregistrée. Vérifiez l'espace disponible dans le navigateur puis réessayez.");}
+}
+function sellerOffersContent(){
+ const offers=getOffers().filter(o=>(user?.id&&o.sellerId===user.id)||o.sellerPhone===user?.phone||(!o.sellerPhone&&o.seller===user?.name)).sort((a,b)=>b.id-a.id);
+ if(!offers.length)return `<div class="empty">Vous n'avez reçu aucune offre pour le moment.</div>`;
+ return `<p class="muted">Toutes les propositions reçues pour vos articles. Acceptez ou refusez chaque offre en attente.</p>
+ ${offers.map(o=>`<div class="offer-inbox-card">
+  <div class="offer-inbox-head"><strong>${esc(o.productTitle)}</strong><span class="status">${o.status==="pending"?"En attente":o.status==="accepted"?"Acceptée":o.status==="rejected"?"Refusée":"Achat effectué"}</span></div>
+  <div class="offer-inbox-prices"><div>Proposition de l'acheteur<strong>${money(o.amount)}</strong></div><div>Prix affiché<strong>${money(o.listedPrice)}</strong></div></div>
+  <div class="muted">Acheteur : ${esc(o.buyerName)} · ${esc(o.date)}</div>
+  ${o.status==="pending"?`<div class="offer-inbox-actions"><button class="btn" onclick="answerOffer(${o.id},'accepted')">Accepter l'offre</button><button class="btn light" onclick="answerOffer(${o.id},'rejected')">Refuser l'offre</button></div>`:""}
+ </div>`).join("")}`;
+}
+async function sellerOffers(){
+ await offersStorageReady;
+ sellerDashboard("Offres");
+}
+async function answerOffer(id,status){
+ await offersStorageReady;
+ const list=getOffers(),o=list.find(x=>x.id===id);if(!o||o.status!=="pending")return;
+ if(o.sellerId!==user?.id&&o.sellerPhone!==user?.phone&&o.seller!==user?.name){alert("Cette offre ne vous est pas destinée.");return}
+ try{if(user?.id&&o.supabase_id)await vd225UpdateOfferOnline(o,status);}
+ catch(error){alert("Impossible de traiter l'offre en ligne : "+error.message);return}
+ o.status=status;o.answeredAt=new Date().toLocaleString("fr-FR");await saveOffers(list);
+ const buyerNotice=status==="accepted"?"Le vendeur a accepté votre offre de "+money(o.amount)+". Vous pouvez maintenant acheter l'article.":"Le vendeur a refusé votre offre pour "+o.productTitle+".";
+ notifyUser(o.buyerPhone,status==="accepted"?"Offre acceptée":"Offre refusée",buyerNotice,o.id);
+ if(user?.id&&o.buyerId){
+  const {error:notifError}=await vd225Supabase.from("notifications").insert({user_id:o.buyerId,title:status==="accepted"?"Offre acceptée":"Offre refusée",message:buyerNotice,related_offer_id:o.supabase_id});
+  if(notifError)console.warn("Notification acheteur non enregistrée:",notifError.message);
+ }
+ if(currentOfferProductId!==null){detail(currentOfferProductId)}else{sellerDashboard("Offres")}
+}
+function acceptedOfferFor(productId){
+ return getOffers().find(o=>o.productId===productId&&(o.buyerId===user?.id||o.buyerPhone===user?.phone)&&o.status==="accepted");
+}
+function getOrders(){try{return JSON.parse(localStorage.getItem("vd225_orders")||"[]")}catch(e){return []}}
+function vd225OrderPayload(o){
+ return {
+  product_id:o.productSupabaseId||null,buyer_id:o.buyerId||user?.id,seller_id:o.sellerId||null,
+  offer_id:o.offerSupabaseId||null,product_title:o.productTitle,product_image:o.productImage||null,
+  item_price:Number(o.price||0),verification_fee:Number(o.verificationFee||0),
+  buyer_total:Number(o.buyerTotal||o.price||0),commission:Number(o.commission||0),
+  commission_rate:Number(o.commissionRate||10),verification_rate:Number(o.verificationRate||5),
+  status:o.status||"awaiting_payment",payment_method:o.paymentMethod||null,
+  delivery_method:o.delivery||null,delivery_address:o.address||null,
+  buyer_phone:o.buyerPhone||null,seller_phone:o.sellerPhone||null,
+  cancellation_fee:Number(o.cancellationFee||0),refund_amount:Number(o.refundAmount||0),
+  extra:{local_order_id:String(o.localOrderId||o.id),local_product_id:String(o.productId||""),
+   listed_price:Number(o.listedPrice||o.price||0),product_brand:o.productBrand||"",
+   product_category:o.productCategory||"",product_condition:o.productCondition||"",
+   product_city:o.productCity||"",product_description:o.productDescription||"",
+   seller_name:o.seller||"",buyer_name:o.buyerName||"",date:o.date||"",
+   payment_reference:o.paymentReference||"",payment_date:o.paymentDate||"",
+   tracking:o.tracking||[],seller_accepted_at:o.sellerAcceptedAt||null,
+   parcel_deadline:o.parcelDeadline||null,yango_provider:o.yangoProvider||"",
+   yango_status:o.yangoStatus||"",parcel_ready_at:o.parcelReadyAt||null,
+   accepted_at:o.acceptedAt||null,rating:o.rating||null,seller_amount:o.sellerAmount||null,
+   cancellation_rate:o.cancellationRate||null,cancellation_requested_at:o.cancellationRequestedAt||"",
+   previous_status:o.previousStatus||""}
+ };
+}
+function saveOrders(orders){
+ localStorage.setItem("vd225_orders",JSON.stringify(orders));
+}
+async function vd225PersistOrderForCurrentUser(order){
+ if(!user?.id||!order?.supabase_id||!vd225AuthReady)return;
+ let query=vd225Supabase.from("orders").update(vd225OrderPayload(order)).eq("id",order.supabase_id);
+ if(order.sellerId===user.id)query=query.eq("seller_id",user.id);
+ else if(order.buyerId===user.id)query=query.eq("buyer_id",user.id);
+ else if(!(await vd225IsAdmin()))throw new Error("Vous n'êtes pas autorisé à modifier cette commande.");
+ const {data,error}=await query.select("id").maybeSingle();
+ if(error)throw error;
+ if(!data)throw new Error("Modification refusée par Supabase (droits ou commande introuvable).");
+}
+async function vd225PersistAndNotify(order, title, message, recipientId){
+ await vd225PersistOrderForCurrentUser(order);
+ if(recipientId)await vd225NotifyOnline(recipientId,title,message,order.supabase_id||null,null);
+}
+function vd225OrderFromRow(row){
+ const e=row.extra||{};
+ return {
+  id:row.id,supabase_id:row.id,localOrderId:e.local_order_id||row.id,
+  productId:e.local_product_id||row.product_id,productSupabaseId:row.product_id,
+  offerId:row.offer_id,offerSupabaseId:row.offer_id,
+  productTitle:row.product_title,productImage:row.product_image||"",
+  productBrand:e.product_brand||"",productCategory:e.product_category||"",
+  productCondition:e.product_condition||"",productCity:e.product_city||"",
+  productDescription:e.product_description||"",price:Number(row.item_price),
+  listedPrice:Number(e.listed_price||row.item_price),verificationFee:Number(row.verification_fee),
+  buyerTotal:Number(row.buyer_total),commission:Number(row.commission),
+  commissionRate:Number(row.commission_rate),verificationRate:Number(row.verification_rate),
+  seller:e.seller_name||"",sellerPhone:row.seller_phone||"",sellerId:row.seller_id,
+  buyerName:e.buyer_name||"",buyerPhone:row.buyer_phone||"",buyerId:row.buyer_id,
+  address:row.delivery_address||"",delivery:row.delivery_method||"",
+  paymentMethod:row.payment_method||"",status:row.status,date:e.date||new Date(row.created_at).toLocaleString("fr-FR"),
+  paymentReference:e.payment_reference||"",paymentDate:e.payment_date||"",
+  tracking:e.tracking||[],sellerAcceptedAt:e.seller_accepted_at||null,
+  parcelDeadline:e.parcel_deadline||null,yangoProvider:e.yango_provider||"",
+  yangoStatus:e.yango_status||"",parcelReadyAt:e.parcel_ready_at||null,
+  acceptedAt:e.accepted_at||null,rating:e.rating||null,sellerAmount:e.seller_amount||null,
+  cancellationFee:Number(row.cancellation_fee||0),refundAmount:Number(row.refund_amount||0),
+  cancellationRate:e.cancellation_rate||null,cancellationRequestedAt:e.cancellation_requested_at||"",
+  previousStatus:e.previous_status||""
+ };
+}
+async function vd225SyncOrders(){
+ if(!user?.id)return;
+ const [buyer,seller]=await Promise.all([
+  vd225Supabase.from("orders").select("*").eq("buyer_id",user.id).order("created_at",{ascending:false}),
+  vd225Supabase.from("orders").select("*").eq("seller_id",user.id).order("created_at",{ascending:false})
+ ]);
+ if(buyer.error)throw buyer.error;if(seller.error)throw seller.error;
+ const rows=[...(buyer.data||[]),...(seller.data||[])];
+ const remote=[...new Map(rows.map(r=>[r.id,r])).values()].map(vd225OrderFromRow);
+ const ids=new Set(remote.map(o=>String(o.supabase_id)));
+ const local=getOrders().filter(o=>!o.supabase_id&&!o.buyerId&&!o.sellerId);
+ saveOrders([...remote,...local]);
+}
+
+async function vd225IsAdmin(){
+ if(!user?.id||!vd225AuthReady)return false;
+ const {data,error}=await vd225Supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
+ if(error){console.error("Vérification du rôle administrateur:",error.message);return false;}
+ return data?.role==="admin";
+}
+async function vd225SyncAdminOrders(){
+ if(!(await vd225IsAdmin()))throw new Error("Votre compte n'a pas le rôle administrateur dans Supabase.");
+ const {data,error}=await vd225Supabase.from("orders").select("*").order("created_at",{ascending:false});
+ if(error)throw error;
+ const remote=(data||[]).map(vd225OrderFromRow);
+ const ids=new Set(remote.map(o=>String(o.supabase_id)));
+ const legacy=getOrders().filter(o=>!o.supabase_id&&!o.buyerId&&!o.sellerId);
+ saveOrders([...remote,...legacy]);
+}
+
+// --- Synchronisation des favoris et notifications ---
+async function vd225SyncFavorites(){
+ if(!user?.id)return;
+ const {data,error}=await vd225Supabase.from("favorites").select("product_id").eq("user_id",user.id);
+ if(error)throw error;
+ const remoteIds=(data||[]).map(r=>String(r.product_id));
+ const remoteLocalIds=items.filter(p=>p.supabase_id&&remoteIds.includes(String(p.supabase_id))).map(p=>p.id);
+ const legacy=favorites.filter(id=>!items.some(p=>p.id===id&&p.supabase_id));
+ favorites=[...new Set([...remoteLocalIds,...legacy])];
+ save();
+}
+async function vd225ToggleFavoriteOnline(product, makeFavorite){
+ if(!user?.id||!product?.supabase_id)return;
+ const q=vd225Supabase.from("favorites");
+ if(makeFavorite){
+  const {data,error}=await q.select("product_id").eq("user_id",user.id).eq("product_id",product.supabase_id).maybeSingle();
+  if(error)throw error;
+  if(!data){
+   const result=await q.insert({user_id:user.id,product_id:product.supabase_id});
+   if(result.error)throw result.error;
+  }
+ }else{
+  const {error}=await q.delete().eq("user_id",user.id).eq("product_id",product.supabase_id);
+  if(error)throw error;
+ }
+}
+async function vd225SyncNotifications(){
+ if(!user?.id)return;
+ const {data,error}=await vd225Supabase.from("notifications").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;
+ const remote=(data||[]).map(r=>({
+  id:"remote_"+r.id,supabase_id:r.id,title:r.title||"Notification",
+  message:r.message||"",orderId:r.related_order_id||null,
+  offerId:r.related_offer_id||null,date:r.created_at?new Date(r.created_at).toLocaleString("fr-FR"):"",
+  read:!!(r.is_read||r.read)
+ }));
+ const key=notificationKeyForAccount(user);
+ const local=getNotifications(key).filter(n=>!n.supabase_id);
+ const merged=[...remote,...local];
+ localStorage.setItem("vd225_notifications_"+key,JSON.stringify(merged.slice(0,100)));
+}
+function buy(id,acceptedOfferId=null){
+ let p=items.find(x=>x.id===id);
+ if(!user){openAccount();return}
+ if(!p){alert("Article introuvable.");return}
+ const offer=acceptedOfferId?getOffers().find(o=>o.id===acceptedOfferId&&(o.buyerId===user.id||o.buyerPhone===user.phone)&&o.status==="accepted"):acceptedOfferFor(id);
+ const price=offer?offer.amount:p.price;
+ const verificationFee=Math.round(price*.05);
+ openModal(`<h2>Acheter cet article</h2>
+ <p><strong>${esc(p.title)}</strong> — ${money(price)} ${offer?"(offre acceptée)":""}</p>
+ <p>Vendeur : ${esc(p.seller)} · ${esc(p.city)}</p>
+ <div class="notice"><strong>Récapitulatif des frais</strong><br>Prix de l'article : ${money(price)}<br>Vérification de conformité (5 %) : ${money(verificationFee)}<br><strong>Total à payer sur VIDE DRESSING 225 : ${money(price+verificationFee)}</strong><br><small>La livraison Yango est payée séparément et directement au livreur par l'acheteur. La commission de plateforme (10 %) est prélevée sur la vente et n'est pas ajoutée à votre paiement.</small></div>
+ <div class="field"><label>Mode de livraison</label><select id="delivery"><option>Livraison Yango</option><option>Remise en main propre</option></select></div>
+ <div class="field"><label>Adresse de livraison / rendez-vous *</label><input id="buyerAddress" placeholder="Commune, quartier, rue, repère"></div>
+ <div class="field"><label>Téléphone de l'acheteur *</label><input id="buyerPhone" value="${esc(user.phone||"")}" placeholder="07 xx xx xx xx"></div>
+ <div class="field"><label>Choisissez votre moyen de paiement *</label><select id="paymentMethod"><option value="">-- Sélectionner --</option><option value="Orange Money">Orange Money (OM)</option><option value="MTN Mobile Money">MTN Mobile Money</option><option value="Wave">Wave</option></select></div>
+ <div class="notice">Paiement simulé dans cette version test. La livraison Yango sera réglée directement au livreur.</div>
+ <br><button class="btn" onclick="confirmBuy(${p.id},${offer?offer.id:"null"})">Afficher le QR code marchand</button>`);
+}
+async function confirmBuy(id,offerId=null){
+ await offersStorageReady;
+ let p=items.find(x=>x.id===id);
+ let address=document.getElementById("buyerAddress").value.trim();
+ let phone=document.getElementById("buyerPhone").value.trim();
+ let delivery=document.getElementById("delivery").value;
+ let paymentMethod=document.getElementById("paymentMethod").value;
+ const offer=offerId?getOffers().find(o=>o.id===offerId&&(o.buyerId===user?.id||o.buyerPhone===user?.phone)&&o.status==="accepted"):acceptedOfferFor(id);
+ if(!address||!phone||!paymentMethod){alert("Veuillez renseigner l'adresse, le téléphone et le moyen de paiement.");return}
+ if(offerId&&!offer){alert("Cette offre n'est plus disponible.");return}
+ const price=offer?offer.amount:p.price;
+ const verificationFee=Math.round(price*.05);
+ let order={id:Date.now(),productId:p.id,productTitle:p.title,productImage:p.image||"",productBrand:p.brand||"",productCategory:p.category||"",productCondition:p.state||"",productCity:p.city||"",productDescription:p.desc||"",price,listedPrice:p.price,offerId:offer?.id||null,commissionRate:10,commission:Math.round(price*.10),verificationRate:5,verificationFee,buyerTotal:price+verificationFee,seller:p.seller,sellerPhone:p.sellerPhone||"",buyerName:user.name,buyerPhone:phone,buyerId:user.id||null,address,delivery,paymentMethod,status:"awaiting_payment",date:new Date().toLocaleString("fr-FR")};
+ if(user?.id&&p.supabase_id&&p.sellerId){
+  const payload=vd225OrderPayload({...order,productSupabaseId:p.supabase_id,sellerId:p.sellerId,
+   offerSupabaseId:offer?.supabase_id||null,localOrderId:order.id});
+  const {data,error}=await vd225Supabase.from("orders").insert(payload).select("*").single();
+  if(error){alert("La commande n'a pas pu être enregistrée en ligne : "+error.message);return}
+  order=vd225OrderFromRow(data);
+ }
+ let orders=getOrders();orders.unshift(order);saveOrders(orders);
+ if(offer){offer.status="converted_to_order";await saveOffers(getOffers().map(x=>x.id===offer.id?offer:x))}
+ notifyUser(order.sellerPhone,"Nouvel achat reçu","Une commande de "+order.productTitle+" a été créée. En attente de confirmation du paiement.",order.id);
+ notifyAdmin("Nouvelle commande","Commande VD225-"+order.id+" créée. Paiement en attente.",order.id);
+ showPaymentStep(order.id);
+}
+function merchantPaymentQrUrl(o){
+ const payload=`VD225 TEST|PAIEMENT MARCHAND|${o.paymentMethod}|REF VD225-${o.id}|MONTANT ${o.buyerTotal||o.price} FCFA`;
+ return "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(payload);
+}
+function showPaymentStep(orderId){
+ let o=getOrders().find(x=>x.id===orderId);
+ openModal(`<h2>Paiement ${esc(o.paymentMethod)}</h2>
+ <div class="notice">Compte marchand : VIDE DRESSING 225. Scannez le QR avec l'application ${esc(o.paymentMethod)} si le prestataire a configuré ce QR marchand. Dans cette version HTML, le QR est une maquette de test et ne déclenche aucun paiement réel.</div>
+ <h2 style="text-align:center">${money(o.buyerTotal||o.price)}</h2><p style="text-align:center">Article : ${money(o.price)} · Vérification (5 %) : ${money(o.verificationFee||0)}</p>
+ <p style="text-align:center">Commande : <strong>VD225-${o.id}</strong></p>
+ <div style="text-align:center"><img src="${merchantPaymentQrUrl(o)}" alt="QR code de paiement de test" width="220" height="220" style="max-width:100%;border:1px solid #eee;border-radius:12px"></div>
+ <p class="muted" style="text-align:center">Moyen choisi : ${esc(o.paymentMethod)}</p>
+ <button class="btn" onclick="simulateBuyerPayment(${o.id})">J'ai scanné et payé (simulation)</button>
+ <p class="muted">La commande ne sera transmise au vendeur qu'après confirmation de réception du paiement par la plateforme.</p>`);
+}
+async function simulateBuyerPayment(orderId){
+ let orders=getOrders(),o=orders.find(x=>x.id===orderId);if(!o)return;
+ o.status="payment_reported";o.paymentReference="TEST-"+o.id;o.paymentDate=new Date().toLocaleString("fr-FR");
+ try{await vd225PersistOrderForCurrentUser(o);if(o.sellerId)await vd225NotifyOnline(o.sellerId,"Paiement signalé","L'acheteur a signalé le paiement de "+o.productTitle+". Une vérification est nécessaire.",o.supabase_id);}
+ catch(error){o.status="awaiting_payment";alert("Le signalement n'a pas été synchronisé : "+error.message);return}
+ saveOrders(orders);
+ openModal(`<h2>Paiement en cours de vérification</h2><div class="notice">Votre paiement a été signalé. Dès que le compte marchand reçoit la confirmation du prestataire, la commande sera automatiquement transmise au vendeur.</div><button class="btn" onclick="myOrders()">Voir ma commande</button>`);
+}
+function openSellerTab(){
+ if(!user){openAccount();return}
+ if(sellerStatus==="approved"){sellerDashboard();return}
+ openModal(`<h2>Activer l'espace vendeur</h2>
+ <p>Vous êtes actuellement inscrit comme acheteur. Vous pouvez activer gratuitement votre espace vendeur, sans condition ni validation préalable.</p>
+ <button class="btn" onclick="activateSeller()">Activer mon espace vendeur</button>`);
+}
+function openSell(){
+ if(sellerStatus!=="approved"){openModal(`<h2>Devenir vendeur</h2>${sellerStatus==="pending"?'<div class="notice">Votre espace vendeur est en cours d’activation.</div>':`<p>Créez gratuitement votre espace vendeur : aucune validation préalable n'est nécessaire au lancement.</p><div class="field"><label>Nom complet</label><input id="sellerName" placeholder="Nom et prénom"></div><div class="field"><label>Téléphone</label><input id="sellerPhone" placeholder="07 xx xx xx xx"></div><div class="field"><label>Ville</label><input id="sellerCity" placeholder="Votre ville"></div><button class="btn" onclick="requestSeller()">Créer gratuitement mon compte vendeur</button>`}`);return}
+ openProductForm(null);
+}
+function openProductForm(productId){
+ if(!user||user.role!=="seller"){alert("La modification est réservée au vendeur.");return}
+ const p=productId==null?null:items.find(x=>x.id===productId);
+ if(productId!=null&&(!p||((p.sellerPhone&&p.sellerPhone!==user?.phone)||(!p.sellerPhone&&p.seller!==user?.name)))){alert("Vous ne pouvez modifier que vos propres articles.");return}
+ openModal(`<h2>${p?"Modifier mon article":"Publier un article"}</h2><div class="form-grid"><div class="field wide"><label>Titre de l'article *</label><input id="pTitle" placeholder="Ex. Polo Lacoste"></div><div class="field"><label>Marque</label><input id="pBrand" placeholder="Marque"></div><div class="field"><label>Prix (FCFA) *</label><input id="pPrice" type="number" min="100" placeholder="10000"></div><div class="field"><label>Catégorie</label><select id="pCat"><option>Vêtements</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Maison</option></select></div><div class="field"><label>État</label><select id="pState"><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Très bon état</option><option>Bon état</option></select></div><div class="field"><label>Ville</label><input id="pCity" placeholder="Abidjan"></div><div class="field wide"><label>Photos de l'article (maximum 5)</label><input id="pImage" type="file" accept="image/*" multiple onchange="checkProductImages()"><small class="muted">${p?"Sélectionner de nouvelles photos remplacera les photos actuelles. Laissez vide pour les conserver.":"Ajoutez jusqu'à 5 photos pour présenter votre article sous différents angles."}</small><div id="pImageCount" class="muted">${p?(p.images?.length|| (p.image?1:0))+" / 5 photo(s) actuelle(s)":"0 / 5 photo(s) sélectionnée(s)"}</div></div><div class="field wide"><label>Description</label><textarea id="pDesc" rows="3" placeholder="Décrivez votre article..."></textarea></div></div><div class="notice">Vous pouvez ajouter jusqu'à 5 photos à votre annonce.</div><br><button class="btn" onclick="publish(${p?productId:"null"})">${p?"Enregistrer les modifications":"Publier l'article"}</button>`);
+ if(p){
+  document.getElementById("pTitle").value=p.title||"";
+  document.getElementById("pBrand").value=p.brand||"";
+  document.getElementById("pPrice").value=p.price||"";
+  document.getElementById("pCat").value=p.category||"Vêtements";
+  document.getElementById("pState").value=p.state||"Bon état";
+  document.getElementById("pCity").value=p.city||"";
+  document.getElementById("pDesc").value=p.desc||"";
+ }
+}
+function requestSeller(){
+ let n=(document.getElementById("sellerName")?.value||"").trim();
+ let phone=(document.getElementById("sellerPhone")?.value||"").trim();
+ let city=(document.getElementById("sellerCity")?.value||"").trim();
+ if(!n||!phone||!city){alert("Veuillez remplir votre nom, téléphone et ville.");return}
+ user={name:n,phone:phone,city:city,role:"seller"};
+ sellerStatus="approved";
+ save();
+ sellerDashboard();
+}
+function checkProductImages(){
+ const input=document.getElementById("pImage");
+ if(!input)return;
+ if(input.files.length>5){alert("Vous pouvez sélectionner 5 photos au maximum.");input.value="";}
+ const count=input.files.length;
+ const label=document.getElementById("pImageCount");
+ if(label)label.textContent=count+" / 5 photo(s) sélectionnée(s)";
+}
+function compressProductImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error("Lecture photo impossible"));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error("Format d'image non reconnu"));
+   img.onload=()=>{
+    const maxSide=1100,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.68));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+async function publish(productId=null){
+ const title=document.getElementById("pTitle").value.trim(),price=Number(document.getElementById("pPrice").value);
+ if(!title||!price||price<100){alert("Ajoutez un titre et un prix valide.");return}
+ const files=Array.from(document.getElementById("pImage").files||[]);
+ if(files.length>5){alert("Vous pouvez ajouter 5 photos au maximum.");return}
+ if(files.some(f=>!f.type.startsWith("image/"))){alert("Veuillez sélectionner uniquement des images.");return}
+ const publishButton=document.querySelector('#modalContent button[onclick="publish()"]');
+ if(publishButton){publishButton.disabled=true;publishButton.textContent="Publication en cours…"}
+ try{
+  const selectedImages=files.length?await Promise.all(files.map(compressProductImage)):null;
+  if(productId!=null){
+   const index=items.findIndex(x=>x.id===productId);
+   if(index<0)throw new Error("Article introuvable.");
+   const oldProduct=items[index];
+   const updated={...oldProduct,title,brand:document.getElementById("pBrand").value||"Sans marque",price,category:document.getElementById("pCat").value,state:document.getElementById("pState").value,city:document.getElementById("pCity").value||user.city,desc:document.getElementById("pDesc").value||"",approved:true};
+   if(selectedImages){updated.images=selectedImages;updated.image=selectedImages[0]||null;}
+   if(user?.id){const online=await vd225SaveProductOnline(updated);Object.assign(updated,online);}
+   items[index]=updated;
+   try{save()}catch(storageError){items[index]=oldProduct;throw new Error("Le navigateur manque d'espace pour enregistrer les modifications.");}
+   closeModal();render();alert(user?.id?"Article modifié et synchronisé en ligne.":"Votre article a été modifié.");
+  }else{
+   const images=selectedImages||[];
+   const product={id:Date.now(),title,brand:document.getElementById("pBrand").value||"Sans marque",price,category:document.getElementById("pCat").value,state:document.getElementById("pState").value,city:document.getElementById("pCity").value||user.city,seller:user.name,sellerPhone:user.phone||"",desc:document.getElementById("pDesc").value||"",emoji:"🛍️",image:images[0]||null,images,approved:true};
+   if(user?.id){const online=await vd225SaveProductOnline(product);Object.assign(product,online);}
+   items.unshift(product);
+   try{save()}catch(storageError){items.shift();throw new Error("Le navigateur manque d'espace pour enregistrer les photos. Réduisez le nombre de photos ou libérez de l'espace.");}
+   closeModal();render();alert(user?.id?"Article publié et visible en ligne avec "+images.length+" photo(s).":"Article publié avec "+images.length+" photo(s).");
+  }
+ }catch(error){
+  if(publishButton){publishButton.disabled=false;publishButton.textContent="Publier l'article"}
+  alert(error.message||"Impossible d'enregistrer les photos. Réessayez avec des images moins volumineuses.");
+ }
+}
+function getAccounts(){
+ try{return JSON.parse(localStorage.getItem("vd225_accounts")||"[]")}catch(e){return []}
+}
+function saveAccounts(accounts){localStorage.setItem("vd225_accounts",JSON.stringify(accounts))}
+function getNotifications(key){
+ try{return JSON.parse(localStorage.getItem("vd225_notifications_"+key)||"[]")}catch(e){return []}
+}
+function addNotification(key,title,message,orderId,offerId){
+ if(!key)return;
+ const list=getNotifications(key);
+ list.unshift({id:Date.now()+Math.random(),title,message,orderId:orderId||null,offerId:offerId||null,date:new Date().toLocaleString("fr-FR"),read:false});
+ localStorage.setItem("vd225_notifications_"+key,JSON.stringify(list.slice(0,100)));
+}
+function notificationKeyForAccount(account){
+ if(!account)return "";
+ return account.phone?"user_"+String(account.phone).replace(/\\s+/g,""):"user_name_"+String(account.name||"").trim().toLowerCase();
+}
+function notifyUser(phone,title,message,orderId){if(phone)addNotification("user_"+String(phone).replace(/\\s+/g,""),title,message,orderId)}
+function notifyAdmin(title,message,orderId){addNotification("admin",title,message,orderId)}
+async function vd225NotifyOnline(userId,title,message,relatedOrderId=null,relatedOfferId=null){
+ if(!userId)return;
+ const {error}=await vd225Supabase.from("notifications").insert({
+  user_id:userId,title,message,related_order_id:relatedOrderId,related_offer_id:relatedOfferId
+ });
+ if(error)console.warn("Notification distante non enregistrée:",error.message);
+}
+function notificationCount(key){return getNotifications(key).filter(n=>!n.read).length}
+function showNotifications(role){
+ const key=role==="admin"?"admin":notificationKeyForAccount(user);
+ const list=getNotifications(key);
+ list.forEach(n=>n.read=true);
+ localStorage.setItem("vd225_notifications_"+key,JSON.stringify(list));
+ openModal(`<h2>Notifications</h2>${list.length?list.map(n=>`<div class="notice" style="margin:9px 0"><strong>${esc(n.title)}</strong><div>${esc(n.message)}</div><div class="muted">${esc(n.date)}</div>${n.offerId?`<button class="btn light small" onclick="openOfferNotification(${n.offerId})">Voir l'article et l'offre</button>`:n.orderId?`<button class="btn light small" onclick="${role==="admin"?"adminPanel()":role==="seller"?"sellerDashboard()":"myOrders()"}">Voir la commande VD225-${n.orderId}</button>`:""}</div>`).join(""):"<p class='muted'>Aucune notification pour le moment.</p>"}<button class="btn light" onclick="${role==="admin"?"adminPanel()":role==="seller"?"sellerDashboard()":"openAccount()"}">Retour</button>`);
+}
+async function openOfferNotification(offerId){
+ await offersStorageReady;
+ const o=getOffers().find(x=>x.id===offerId);
+ if(!o){alert("Cette offre est introuvable.");return}
+ if(o.sellerPhone!==user?.phone&&o.seller!==user?.name){alert("Cette offre ne vous est pas destinée.");return}
+ const p=items.find(x=>x.id===o.productId);
+ const image=o.productImage||(p&&p.image)||"";
+ currentOfferProductId=o.productId;
+ openModal(`<h2>Offre reçue</h2>
+  <div class="photo" style="border-radius:12px;margin-bottom:14px">${image?`<img src="${image}" alt="${esc(o.productTitle)}">`:"<div style='padding:35px;text-align:center'>🛍️</div>"}</div>
+  <h3>${esc(o.productTitle)}</h3>
+  <div class="offer-inbox-prices"><div>Offre proposée<strong>${money(o.amount)}</strong></div><div>Prix affiché<strong>${money(o.listedPrice)}</strong></div></div>
+  <p class="muted">Acheteur : ${esc(o.buyerName)} · ${esc(o.date)}</p>
+  <p><span class="status">${o.status==="pending"?"En attente":o.status==="accepted"?"Acceptée":o.status==="rejected"?"Refusée":"Achat effectué"}</span></p>
+  ${o.status==="pending"?`<div class="offer-inbox-actions"><button class="btn" onclick="answerOffer(${o.id},'accepted')">Accepter l'offre</button><button class="btn light" onclick="answerOffer(${o.id},'rejected')">Refuser l'offre</button></div>`:`<p class="notice">Cette offre a déjà été traitée.</p>`}`);
+}
+function notificationButton(role){
+ const key=role==="admin"?"admin":notificationKeyForAccount(user);
+ const count=notificationCount(key);
+ return `<button class="btn light small notification-button" onclick="showNotifications('${role}')">🔔 Notifications ${count?`<span class="notification-count">${count}</span>`:""}</button>`;
+}
+function profileHeader(label,photo,name){
+ return `<div class="profile-heading"><div class="profile-avatar">${photo?`<img src="${photo}" alt="Photo de profil">`:"<span>👤</span>"}</div><div><div class="profile-heading-label">${esc(label)}</div><strong>${esc(name||"Utilisateur")}</strong></div></div>`;
+}
+function saveAdminProfilePhoto(){
+ const file=document.getElementById("adminProfilePhoto")?.files?.[0];
+ if(!file){alert("Choisissez une photo.");return}
+ if(file.size>2*1024*1024){alert("La photo ne doit pas dépasser 2 Mo.");return}
+ const reader=new FileReader();reader.onload=()=>{
+  localStorage.setItem("vd225_admin_photo",reader.result);
+  adminPanel();
+ };reader.onerror=()=>alert("Impossible de lire cette photo.");reader.readAsDataURL(file);
+}
+function openAccount(){
+ if(!user){showSignIn();return}
+ const role=sellerStatus==="approved"?"Vendeur":"Acheteur";
+ openModal(`${profileHeader("Mon profil",user.profilePhoto,user.name)}${notificationButton("buyer")}<h2>Mon compte</h2>
+ <p>Connecté en tant que <strong>${esc(user.name)}</strong></p>
+ <p class="muted">${esc(user.phone||"")}</p>
+ <p>Type de compte : <strong>${role}</strong></p>
+ ${sellerStatus==="approved"?'<button class="btn" onclick="sellerDashboard()">Ouvrir mon espace vendeur</button>':''}
+ <div class="tabs"><button class="tab" onclick="myOrders()">Mes demandes</button></div>
+ <div class="notice">Compte authentifié par Supabase. Les articles, offres et commandes seront raccordés à la base centrale dans les prochaines étapes.</div>
+ <br><button class="btn light" onclick="logout()">Se déconnecter</button>`);
+}
+function showSignIn(){
+ openModal(`<h2>Se connecter</h2><p>Connectez-vous à VIDE DRESSING 225 avec votre adresse e-mail.</p>
+ <div class="field"><label>Adresse e-mail *</label><input id="signEmail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
+ <div class="field"><label>Mot de passe *</label><input id="signPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
+ <button class="btn" onclick="signIn()">Se connecter</button>
+ <p style="margin:12px 0"><button class="tab" onclick="sendPasswordReset()">Mot de passe oublié ?</button></p>
+ <p class="muted" style="margin-top:18px">Pas encore de compte ? <button class="tab" onclick="showSignUp()">Créer un compte</button></p>`);
+}
+function showSignUp(){
+ openModal(`<h2>Créer mon compte</h2><p>Inscription gratuite sur VIDE DRESSING 225.</p>
+ <div class="field"><label>Nom et prénom *</label><input id="newName" autocomplete="name" placeholder="Votre nom complet"></div>
+ <div class="field"><label>Adresse e-mail *</label><input id="newEmail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
+ <div class="field"><label>Téléphone *</label><input id="newPhone" type="tel" autocomplete="tel" placeholder="07 xx xx xx xx"></div>
+ <div class="field"><label>Ville</label><input id="newCity" placeholder="Ex. Abidjan"></div>
+ <div class="field"><label>Mot de passe (8 caractères minimum) *</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Choisissez un mot de passe"></div>
+ <div class="field"><label>Je souhaite m'inscrire comme *</label><select id="newRole"><option value="buyer">Acheteur</option><option value="seller">Vendeur</option></select></div>
+ <div class="notice">Un e-mail de confirmation peut être envoyé avant votre première connexion. Votre téléphone sera conservé dans votre profil.</div>
+ <br><button class="btn" onclick="createAccount()">Créer mon compte</button>
+ <p class="muted" style="margin-top:18px">Vous avez déjà un compte ? <button class="tab" onclick="showSignIn()">Se connecter</button></p>`);
+}
+async function createAccount(){
+ const name=document.getElementById("newName").value.trim(),email=document.getElementById("newEmail").value.trim().toLowerCase(),phone=document.getElementById("newPhone").value.trim(),city=(document.getElementById("newCity").value||"").trim()||"Abidjan",password=document.getElementById("newPassword").value,role=document.getElementById("newRole").value;
+ if(!name||!email||!phone||!password){alert("Veuillez renseigner votre nom, votre e-mail, votre téléphone et votre mot de passe.");return}
+ if(password.length<8){alert("Le mot de passe doit contenir au moins 8 caractères.");return}
+ const {data,error}=await vd225Supabase.auth.signUp({email,password,options:{data:{full_name:name,phone,city,requested_role:role}}});
+ if(error){alert("Inscription impossible : "+error.message);return}
+ if(data.session){try{await vd225LoadProfile(data.user);openAccount()}catch(e){alert("Compte créé, mais profil à vérifier : "+e.message)}}
+ else{openModal(`<h2>Vérifiez votre e-mail</h2><div class="notice">Votre inscription a été envoyée. Ouvrez le message de Supabase dans votre boîte e-mail, confirmez votre adresse, puis revenez vous connecter.</div><button class="btn" onclick="showSignIn()">J'ai confirmé mon e-mail</button>`)}
+}
+async function signIn(){
+ const email=document.getElementById("signEmail").value.trim().toLowerCase(),password=document.getElementById("signPassword").value;
+ if(!email||!password){alert("Veuillez saisir votre e-mail et votre mot de passe.");return}
+ const {data,error}=await vd225Supabase.auth.signInWithPassword({email,password});
+ if(error){alert("Connexion impossible : "+error.message);return}
+ try{await vd225LoadProfile(data.user);openAccount()}catch(e){alert("Connexion réussie, mais profil inaccessible : "+e.message)}
+}
+async function sendPasswordReset(){
+ const email=document.getElementById("signEmail")?.value.trim().toLowerCase();
+ if(!email){alert("Saisissez d'abord votre adresse e-mail dans le champ de connexion.");return}
+ const redirectTo=window.location.origin+window.location.pathname;
+ const {error}=await vd225Supabase.auth.resetPasswordForEmail(email,{redirectTo});
+ if(error){alert("Impossible d'envoyer le lien de réinitialisation : "+error.message);return}
+ openModal(`<h2>Consultez votre e-mail</h2><div class="notice">Si cette adresse correspond à un compte, Supabase a envoyé un lien de réinitialisation. Vérifiez votre boîte de réception et vos courriers indésirables, puis ouvrez le lien sur cet appareil.</div><button class="btn" onclick="showSignIn()">Retour à la connexion</button>`);
+}
+function showUpdatePassword(){
+ openModal(`<h2>Créer un nouveau mot de passe</h2><p>Choisissez un nouveau mot de passe d'au moins 8 caractères.</p><div class="field"><label>Nouveau mot de passe *</label><input id="recoveryPassword" type="password" autocomplete="new-password"></div><div class="field"><label>Confirmer le mot de passe *</label><input id="recoveryPasswordConfirm" type="password" autocomplete="new-password"></div><button class="btn" onclick="updateRecoveredPassword()">Enregistrer le nouveau mot de passe</button>`);
+}
+async function updateRecoveredPassword(){
+ const password=document.getElementById("recoveryPassword")?.value||"",confirm=document.getElementById("recoveryPasswordConfirm")?.value||"";
+ if(password.length<8){alert("Le mot de passe doit contenir au moins 8 caractères.");return}
+ if(password!==confirm){alert("Les deux mots de passe ne correspondent pas.");return}
+ const {error}=await vd225Supabase.auth.updateUser({password});
+ if(error){alert("Modification impossible : "+error.message);return}
+ alert("Mot de passe modifié. Vous pouvez maintenant vous connecter avec ce nouveau mot de passe.");
+}
+function activateSeller(){
+ sellerStatus="approved";
+ if(user){user.role="seller";}
+ save();
+ sellerDashboard();
+}
+async function logout(){adminAuthenticated=false;await vd225Supabase.auth.signOut();user=null;sellerStatus="none";save();syncAuthNav();showSignIn()}
+function formatDeadline(ts){
+ if(!ts)return "Non défini";
+ const d=new Date(ts);
+ return d.toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+async function sellerDashboard(section="Ventes",filter="Toutes"){
+ await offersStorageReady; if(sellerStatus!=="approved"){openSellerTab();return}
+ const mine=items.filter(p=>(p.sellerPhone&&p.sellerPhone===user?.phone)||(!p.sellerPhone&&p.seller===user?.name));
+ const sellerOrders=getOrders().filter(o=>o.seller===user?.name||o.sellerPhone===user?.phone).sort((a,b)=>b.id-a.id);
+ const alerts=sellerOrders.filter(o=>o.status==="paid");
+ const filtered=sellerOrders.filter(o=>filter==="Toutes"||(filter==="En cours"?!["accepted","cancelled","canceled","refunded"].includes(o.status):filter==="Finalisées"?o.status==="accepted":["cancelled","canceled","refunded"].includes(o.status)));
+ openModal(`${profileHeader("Espace vendeur",user.profilePhoto,user.name)}${notificationButton("seller")}<h2>Mon espace vendeur</h2>
+ <div class="market-main-tabs"><button class="${section==="Ventes"?"selected":""}" onclick="sellerDashboard('Ventes')">Ventes</button><button class="${section==="Achats"?"selected":""}" onclick="myOrders()">Achats</button><button class="${section==="Offres"?"selected":""}" onclick="sellerDashboard('Offres')">Offres (${getOffers().filter(o=>(o.sellerPhone===user?.phone||o.seller===user?.name)&&o.status==="pending").length})</button></div>
+ ${section==="Ventes"?`
+ ${alerts.length?`<div class="notice"><strong>🔔 ${alerts.length} commande(s) payée(s) à valider !</strong><br>Acceptez chaque commande pour démarrer le délai maximal de 3 jours de préparation.</div>`:`<div class="notice">Suivez vos ventes de la commande à la validation par l'acheteur.</div>`}
+ <div class="tabs"><button class="tab ${filter==="Toutes"?"active":""}" onclick="sellerDashboard('Ventes','Toutes')">Toutes</button><button class="tab ${filter==="En cours"?"active":""}" onclick="sellerDashboard('Ventes','En cours')">En cours</button><button class="tab ${filter==="Finalisées"?"active":""}" onclick="sellerDashboard('Ventes','Finalisées')">Finalisées</button><button class="tab ${filter==="Annulées"?"active":""}" onclick="sellerDashboard('Ventes','Annulées')">Annulées</button></div>
+ <div class="market-order-list">${filtered.length?filtered.map(o=>dashboardOrderCard(o,"seller")).join(""):"<p class='muted'>Aucune vente dans cette rubrique.</p>"}</div>
+ <p><strong>${mine.length}</strong> article(s) publié(s)</p><button class="btn" onclick="openSell()">＋ Insérer un nouvel article</button>
+ <h3>Mes articles en vente</h3>${mine.length?mine.map(p=>`<div class="row"><div><strong>${esc(p.title)}</strong><div class="muted">${money(p.price)} · ${esc(p.city)} · ${p.status==="sold"?"VENDU":"En vente"}</div></div>${p.status==="sold"?'<span class="status">Vendu</span>':`<button class="btn light small" onclick="deleteProduct(${p.id})">Supprimer</button>`}</div>`).join(""):"<p class='muted'>Vous n'avez pas encore publié d'article.</p>"}
+ `:section==="Offres"?sellerOffersContent():`<p>Vos achats sont accessibles dans cet onglet.</p><button class="btn" onclick="myOrders()">Consulter mes achats</button>`}
+ <button class="btn light" onclick="openAccount()">Retour au compte</button>`);
+}
+async function sellerAcceptOrder(orderId){
+ let orders=getOrders(),o=orders.find(x=>x.id===orderId);
+ if(!o||o.status!=="paid")return;
+ o.status="seller_accepted";
+ o.sellerAcceptedAt=Date.now();
+ o.parcelDeadline=Date.now()+3*24*60*60*1000;
+ o.tracking=[{label:"Paiement confirmé",date:new Date().toLocaleString("fr-FR")},{label:"Commande acceptée par le vendeur",date:new Date().toLocaleString("fr-FR")}];
+ try{await vd225PersistOrderForCurrentUser(o);if(o.buyerId)await vd225NotifyOnline(o.buyerId,"Commande acceptée","Le vendeur a accepté votre commande "+o.productTitle+" et prépare le colis.",o.supabase_id);}
+ catch(error){o.status="paid";alert("L'acceptation n'a pas été synchronisée : "+error.message);return}
+ saveOrders(orders);
+ notifyUser(o.buyerPhone,"Commande acceptée","Le vendeur a accepté votre commande "+o.productTitle+" et prépare le colis.",o.id);
+ sellerDashboard();
+}
+async function sellerMarkReady(orderId){
+ let orders=getOrders(),o=orders.find(x=>x.id===orderId);
+ if(!o||!["seller_accepted","preparing"].includes(o.status))return;
+ o.status="yango_requested";o.yangoProvider="Yango";o.yangoStatus="Demande de collecte simulée";o.parcelReadyAt=Date.now();
+ o.tracking=o.tracking||[];o.tracking.push({label:"Colis déclaré prêt — collecte Yango demandée",date:new Date().toLocaleString("fr-FR")});
+ try{await vd225PersistOrderForCurrentUser(o);if(o.buyerId)await vd225NotifyOnline(o.buyerId,"Collecte demandée","Le vendeur a préparé votre article. La collecte Yango est demandée.",o.supabase_id);}
+ catch(error){o.status="seller_accepted";alert("La mise à jour du colis n'a pas été synchronisée : "+error.message);return}
+ saveOrders(orders);
+ notifyAdmin("Demande de collecte Yango","Le vendeur "+o.seller+" a demandé la collecte du colis "+o.productTitle+".",o.id);
+ notifyUser(o.buyerPhone,"Collecte demandée","Le vendeur a préparé votre article. La collecte Yango est demandée.",o.id);
+ openModal(`<h2>Colis prêt</h2><div class="notice">La demande de collecte Yango est enregistrée dans le prototype. En production, elle devra déclencher une réservation via l'API Yango.</div><button class="btn" onclick="sellerDashboard()">Retour à mon espace vendeur</button>`);
+}
+async function deleteProduct(id){
+ if(!user||user.role!=="seller"){alert("La suppression est réservée au vendeur.");return}
+ const owned=items.find(p=>p.id===id);
+ if(!owned||((owned.sellerPhone&&owned.sellerPhone!==user.phone)||(!owned.sellerPhone&&owned.seller!==user.name))){alert("Vous ne pouvez supprimer que vos propres articles.");return}
+ if(!confirm("Supprimer cette annonce ?"))return;
+ try{
+  if(owned.supabase_id){const {error}=await vd225Supabase.from("products").delete().eq("id",owned.supabase_id);if(error)throw error;}
+  items=items.filter(p=>p.id!==id);save();sellerDashboard();render();
+ }catch(e){alert("La suppression en ligne a échoué : "+(e.message||"erreur Supabase"));}
+}
+function orderStatusLabel(s){return ({awaiting_payment:"En attente du paiement",payment_reported:"Paiement signalé — à vérifier",paid:"Paiement confirmé — à valider par le vendeur",seller_accepted:"Commande acceptée — préparation (3 jours maximum)",preparing:"Colis en préparation",yango_requested:"Collecte Yango demandée",picked_up:"Colis récupéré par Yango",delivered:"Livré — attente de validation acheteur",accepted:"Article accepté — évaluation à donner"})[s]||s}
+function qrUrl(o){
+ const payload=`VIDE DRESSING 225|REVERSEMENT|Commande VD225-${o.id}|Vendeur ${o.seller}|Montant ${o.sellerAmount} FCFA`;
+ return "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(payload);
+}
+function adminLogin(){
+ // L'administration repose sur la session Supabase, jamais sur un mot de passe local.
+ if(!user?.id){
+  showSignIn();
+  return;
+ }
+ verifyAdminPassword();
+}
+async function verifyAdminPassword(){
+ if(!user?.id){
+  alert("Connectez-vous avec votre compte administrateur.");
+  showSignIn();
+  return;
+ }
+ try{
+  const isAdmin=await vd225IsAdmin();
+  if(!isAdmin){
+   alert("Accès refusé : ce compte ne possède pas le rôle administrateur dans Supabase.");
+   return;
+  }
+  adminAuthenticated=true;
+  syncAuthNav();
+  await adminPanel();
+ }catch(error){
+  console.error("Vérification administrateur :",error);
+  alert("Impossible de vérifier les droits administrateur auprès de Supabase.");
+ }
+}
+function adminLogout(){
+ adminAuthenticated=false;
+ syncAuthNav();
+ closeModal();
+}
+async function adminPanel(){
+ if(!adminAuthenticated){adminLogin();return}
+ if(!(await vd225IsAdmin())){
+  openModal(`<h2>Accès administrateur non autorisé</h2><div class="notice">Le mot de passe local ne suffit pas pour administrer les données en ligne. Le compte doit avoir le rôle <strong>admin</strong> dans Supabase.</div><button class="btn light" onclick="adminLogout()">Fermer</button>`);
+  return;
+ }
+ try{await vd225SyncAdminOrders()}catch(error){openModal(`<h2>Administration indisponible</h2><div class="notice">${esc(error.message)}</div><button class="btn light" onclick="adminLogout()">Fermer</button>`);return}
+ const orders=getOrders();
+ const total=orders.filter(o=>["paid","seller_accepted","preparing","yango_requested","picked_up","delivered","accepted"].includes(o.status)).reduce((s,o)=>s+Number(o.price||0),0);
+ const commissions=orders.filter(o=>o.status==="accepted").reduce((s,o)=>s+Number(o.commission||0),0);
+ const sellerDue=orders.filter(o=>o.status==="accepted").reduce((s,o)=>s+Number(o.sellerAmount||0),0);
+ const pending=orders.filter(o=>["payment_reported","paid","seller_accepted","preparing","yango_requested","picked_up","delivered"].includes(o.status)).length;
+ const adminPhoto=localStorage.getItem("vd225_admin_photo")||"";
+ openModal(`${profileHeader("Espace administrateur",adminPhoto,"Administrateur")}${notificationButton("admin")}<div class="field"><label>Modifier la photo de profil administrateur</label><input id="adminProfilePhoto" type="file" accept="image/*"><button class="btn light small" onclick="saveAdminProfilePhoto()">Enregistrer la photo</button></div><h2>Administration — VIDE DRESSING 225</h2>
+ <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><button class="btn light small" onclick="adminLogout()">Se déconnecter de l’administration</button></div>
+ <div class="notice"><strong>Tableau de bord administrateur (prototype).</strong> Vue centralisée des commandes, paiements, livraisons Yango et comptabilité. En production, cet espace devra être accessible uniquement avec un compte administrateur sécurisé.</div>
+ <div class="grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0">
+ <div class="notice"><strong>${orders.length}</strong><br>Total commandes</div>
+ <div class="notice"><strong>${pending}</strong><br>Commandes en cours</div>
+ <div class="notice"><strong>${money(total)}</strong><br>Paiements confirmés</div>
+ <div class="notice"><strong>${money(commissions)}</strong><br>Commissions acquises*</div>
+ <div class="notice"><strong>${money(sellerDue)}</strong><br>Reversements vendeurs dus*</div>
+ <div class="notice"><strong>${orders.filter(o=>o.status==="payment_reported").length}</strong><br>Paiements à vérifier</div>
+ </div>
+ <p class="muted">*Calculs indicatifs sur les commandes dont l'acheteur a validé la réception. Ne constituent pas une comptabilité certifiée.</p>
+ <div class="tabs"><button class="tab" onclick="adminPanel()">Commandes</button><button class="tab" onclick="adminSoldItems()">Articles vendus</button><button class="tab" onclick="adminTracking()">Suivi acheteurs / vendeurs</button><button class="tab" onclick="adminUsers()">Comptes utilisateurs</button><button class="tab" onclick="adminAccounting()">Comptabilité</button><button class="tab" onclick="adminDelivery()">Livraisons Yango</button></div>
+ <h3>Toutes les commandes (${orders.length})</h3>
+ ${orders.length?orders.slice().sort((a,b)=>b.id-a.id).map(o=>`<div class="row" style="display:block;background:#fff;padding:13px;border:1px solid var(--line);border-radius:10px;margin:9px 0">
+ <div style="display:flex;gap:12px;align-items:center"><div style="width:82px;height:82px;flex:0 0 82px;border-radius:9px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center">${o.productImage?`<img src="${o.productImage}" alt="${esc(o.productTitle)}" style="width:100%;height:100%;object-fit:cover">`:"🛍️"}</div><div><strong>${esc(o.productTitle)}</strong><div class="muted">Réf. VD225-${o.id} · ${esc(o.date||"")}</div><div style="margin:7px 0"><strong>${money(o.price)}</strong> · ${esc(orderStatusLabel(o.status))}</div></div></div>
+ <div class="muted">Acheteur : ${esc(o.buyerName)} · ${esc(o.buyerPhone)}<br>Vendeur : ${esc(o.seller)} · ${esc(o.sellerPhone||"")}<br>Adresse : ${esc(o.address||"")}<br>Paiement : ${esc(o.paymentMethod||"Non renseigné")}<br>Livraison : ${esc(o.delivery||"")} </div>
+ ${o.status==="payment_reported"?`<button class="btn small" onclick="adminOrderAction(${o.id},'paid')">Confirmer paiement marchand</button>`:""} ${o.status==="cancellation_requested"?`<div class="notice">Annulation demandée. Frais (2,5 %) : ${money(o.cancellationFee||0)} · Remboursement à effectuer : ${money(o.refundAmount||0)}</div><button class="btn small" onclick="adminOrderAction(${o.id},'refunded')">Confirmer le remboursement</button>`:""}
+ ${o.status==="yango_requested"?`<button class="btn small" onclick="adminOrderAction(${o.id},'picked_up')">Confirmer collecte Yango</button>`:""}
+ ${o.status==="picked_up"?`<button class="btn small" onclick="adminOrderAction(${o.id},'delivered')">Confirmer livraison</button>`:""}
+ ${o.status==="accepted"?`<div class="notice">Commission : ${money(o.commission||0)} · Net vendeur : ${money(o.sellerAmount||0)} · Note : ${o.rating?o.rating+"/5":"Non évalué"}</div>`:""}
+ </div>`).join(""):"<p class='muted'>Aucune commande enregistrée.</p>"}
+ <button class="btn light" onclick="openAccount()">Retour au compte</button>`);
+}
+function adminUsers(){
+ if(!adminAuthenticated){adminLogin();return}
+ const accounts=getAccounts();
+ const buyers=accounts.filter(a=>a.role!=="seller");
+ const sellers=accounts.filter(a=>a.role==="seller");
+ const renderUsers=(list,role)=>list.length?list.map(a=>`<div class="row" style="display:flex;align-items:center;gap:10px;background:#fff;padding:11px;border:1px solid var(--line);border-radius:10px;margin:8px 0">
+ <div class="profile-avatar" style="width:48px;height:48px;flex-basis:48px">${a.profilePhoto?`<img src="${a.profilePhoto}" alt="">`:"👤"}</div>
+ <div style="flex:1;min-width:0"><strong>${esc(a.name)}</strong><div class="muted">${esc(a.phone)} · ${esc(a.city||"Ville non renseignée")}</div><div class="muted">${role==="seller"?"Vendeur":"Acheteur"}</div></div>
+ <button class="btn light small" onclick="adminResetAccount(${a.id})">Réinitialiser</button>
+ </div>`).join(""):"<p class='muted'>Aucun compte dans cette catégorie.</p>";
+ openModal(`<h2>Comptes acheteurs et vendeurs</h2>
+ <div class="notice">Réinitialiser un compte remplace son mot de passe par <strong>1234</strong> et conserve son nom, son téléphone, sa photo, ses annonces et ses commandes.</div>
+ <h3>Acheteurs (${buyers.length})</h3>${renderUsers(buyers,"buyer")}
+ <h3>Vendeurs (${sellers.length})</h3>${renderUsers(sellers,"seller")}
+ <button class="btn light" onclick="adminPanel()">Retour à l'administration</button>`);
+}
+function adminResetAccount(id){
+ if(!adminAuthenticated)return;
+ const accounts=getAccounts(),a=accounts.find(x=>x.id===id);if(!a)return;
+ if(!confirm("Réinitialiser le mot de passe de "+a.name+" ? Le nouveau mot de passe sera 1234."))return;
+ a.password="1234";saveAccounts(accounts);
+ alert("Compte réinitialisé. Mot de passe temporaire : 1234");
+ adminUsers();
+}
+function adminTracking(){
+ if(!adminAuthenticated){adminLogin();return}
+ const orders=getOrders();
+ const active=orders.filter(o=>["paid","seller_accepted","preparing","yango_requested","picked_up","delivered"].includes(o.status)).sort((a,b)=>b.id-a.id);
+ const buyerRows=active.filter(o=>["picked_up","delivered"].includes(o.status));
+ const sellerRows=active.filter(o=>["seller_accepted","preparing","yango_requested"].includes(o.status));
+ const table=(list,kind)=>list.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:650px"><thead><tr><th style="text-align:left;padding:8px">Article</th><th style="padding:8px">Photo</th><th style="text-align:left;padding:8px">${kind==="buyer"?"Acheteur":"Vendeur"}</th><th style="text-align:left;padding:8px">Téléphone</th><th style="text-align:left;padding:8px">Adresse / ville</th><th style="text-align:left;padding:8px">Statut</th><th style="text-align:left;padding:8px">Réf.</th></tr></thead><tbody>${list.map(o=>`<tr style="border-top:1px solid var(--line)"><td style="padding:8px">${esc(o.productTitle||"Article")}<br><strong>${money(o.price)}</strong></td><td style="padding:8px">${o.productImage?`<img src="${o.productImage}" style="width:62px;height:62px;object-fit:cover;border-radius:7px">`:"—"}</td><td style="padding:8px">${esc(kind==="buyer"?o.buyerName:o.seller)}</td><td style="padding:8px">${esc(kind==="buyer"?o.buyerPhone:o.sellerPhone||"")}</td><td style="padding:8px">${esc(kind==="buyer"?o.address:o.productCity||"")}</td><td style="padding:8px">${esc(orderStatusLabel(o.status))}</td><td style="padding:8px">VD225-${o.id}</td></tr>`).join("")}</tbody></table></div>`:"<p class='muted'>Aucune opération dans cette catégorie.</p>";
+ openModal(`<h2>Suivi des acheteurs et vendeurs</h2>
+ <div class="notice">Vue récapitulative des personnes concernées par les commandes en préparation, expédition ou livraison.</div>
+ <h3>Acheteurs — colis en cours de livraison (${buyerRows.length})</h3>${table(buyerRows,"buyer")}
+ <h3>Vendeurs — commandes en préparation / expédition (${sellerRows.length})</h3>${table(sellerRows,"seller")}
+ <button class="btn light" onclick="adminPanel()">Retour à l'administration</button>`);
+}
+function adminSoldItems(){
+ if(!adminAuthenticated){adminLogin();return}
+ const sold=getOrders().filter(o=>["paid","seller_accepted","preparing","yango_requested","picked_up","delivered","accepted"].includes(o.status)).sort((a,b)=>b.id-a.id);
+ openModal(`<h2>Articles vendus (${sold.length})</h2>
+ <div class="notice">Chaque commande payée ou en cours de traitement apparaît ici avec la photo et les informations de l'annonce au moment de l'achat.</div>
+ <div class="tabs"><button class="tab" onclick="adminPanel()">Commandes</button><button class="tab active" onclick="adminSoldItems()">Articles vendus</button><button class="tab" onclick="adminTracking()">Suivi acheteurs / vendeurs</button><button class="tab" onclick="adminUsers()">Comptes utilisateurs</button><button class="tab" onclick="adminAccounting()">Comptabilité</button><button class="tab" onclick="adminDelivery()">Livraisons Yango</button></div>
+ ${sold.length?sold.map(o=>`<div class="row" style="display:block;background:#fff;padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0">
+ <div style="display:flex;gap:12px;align-items:flex-start">
+ <div style="width:112px;min-width:112px;height:112px;background:#eee;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center">${o.productImage?`<img src="${o.productImage}" alt="${esc(o.productTitle)}" style="width:100%;height:100%;object-fit:cover">`:"🛍️"}</div>
+ <div style="flex:1;min-width:0"><strong>${esc(o.productTitle||"Article")}</strong><div class="muted">${esc(o.productBrand||"Marque non renseignée")} · ${esc(o.productCategory||"Catégorie non renseignée")}</div><div><strong>${money(o.price)}</strong></div><div class="muted">${esc(o.productCondition||"État non renseigné")} · ${esc(o.productCity||"Ville non renseignée")}</div></div>
+ </div>
+ <p>${esc(o.productDescription||"Aucune description enregistrée.")}</p>
+ <div class="muted">Réf. VD225-${o.id} · ${esc(o.date||"")}<br>Vendeur : ${esc(o.seller)} · ${esc(o.sellerPhone||"")}<br>Acheteur : ${esc(o.buyerName)} · ${esc(o.buyerPhone)}<br>Adresse : ${esc(o.address||"")}<br>Paiement : ${esc(o.paymentMethod||"")} · Livraison : ${esc(o.delivery||"")}<br>Statut : ${esc(orderStatusLabel(o.status))}</div>
+ ${o.status==="accepted"?`<div class="notice">Commission : ${money(o.commission||0)} · Net vendeur : ${money(o.sellerAmount||0)} · Note : ${o.rating?o.rating+"/5":"Non évalué"}</div>`:""}
+ </div>`).join(""):"<p class='muted'>Aucun article vendu pour le moment. Les articles apparaîtront ici après confirmation du paiement.</p>"}
+ <button class="btn light" onclick="openAccount()">Retour au compte</button>`);
+}
+function adminAccounting(){
+ const orders=getOrders();
+ const paid=orders.filter(o=>["paid","seller_accepted","preparing","yango_requested","picked_up","delivered","accepted"].includes(o.status));
+ const completed=orders.filter(o=>o.status==="accepted");
+ const gross=paid.reduce((s,o)=>s+Number(o.price||0),0);
+ const fees=completed.reduce((s,o)=>s+Number(o.commission||0),0);
+ const due=completed.reduce((s,o)=>s+Number(o.sellerAmount||0),0);
+ openModal(`<h2>Comptabilité</h2><div class="notice">Synthèse indicative des opérations enregistrées dans ce navigateur.</div>
+ <div class="row"><span>Volume des paiements confirmés</span><strong>${money(gross)}</strong></div>
+ <div class="row"><span>Commissions sur commandes validées</span><strong>${money(fees)}</strong></div>
+ <div class="row"><span>Montant net dû aux vendeurs</span><strong>${money(due)}</strong></div>
+ <div class="row"><span>Commandes payées</span><strong>${paid.length}</strong></div>
+ <div class="row"><span>Commandes terminées</span><strong>${completed.length}</strong></div>
+ <button class="btn light" onclick="adminPanel()">Retour aux commandes</button>`);
+}
+function adminDelivery(){
+ const orders=getOrders().filter(o=>["paid","seller_accepted","preparing","yango_requested","picked_up","delivered"].includes(o.status));
+ openModal(`<h2>Livraisons Yango</h2><div class="notice">L'administrateur suit ici les colis. Dans la version réelle, la demande de course et le suivi seront connectés au service Yango.</div>
+ ${orders.length?orders.map(o=>`<div class="row" style="display:block"><strong>${esc(o.productTitle)}</strong><div class="muted">VD225-${o.id} · ${esc(o.seller)} → ${esc(o.buyerName)}</div><div>${esc(orderStatusLabel(o.status))}</div><div class="muted">Collecte : ${esc(o.sellerPhone||"Téléphone vendeur non renseigné")}<br>Livraison : ${esc(o.address||"Adresse non renseignée")}</div>${o.status==="yango_requested"?`<button class="btn small" onclick="adminOrderAction(${o.id},'picked_up')">Confirmer collecte</button>`:""}${o.status==="picked_up"?`<button class="btn small" onclick="adminOrderAction(${o.id},'delivered')">Confirmer livraison</button>`:""}</div>`).join(""):"<p class='muted'>Aucune livraison en cours.</p>"}
+ <button class="btn light" onclick="adminPanel()">Retour</button>`);
+}
+async function adminOrderAction(id,status){
+ if(!(await vd225IsAdmin())){alert("Action réservée à un compte administrateur autorisé par Supabase.");return}
+ let orders=getOrders(),o=orders.find(x=>x.id===id);if(!o)return;
+ const previousStatus=o.status;
+ if(status==="refunded"&&previousStatus!=="cancellation_requested"){alert("Cette commande ne comporte pas de demande de remboursement.");return}
+ o.status=status;
+ if(status==="paid"){
+   o.paymentConfirmedAt=new Date().toLocaleString("fr-FR");
+   const product=items.find(p=>p.id===o.productId);
+   if(product){product.status="sold";product.soldAt=Date.now();}
+   o.tracking=o.tracking||[];o.tracking.push({label:"Paiement reçu et confirmé par VIDE DRESSING 225",date:o.paymentConfirmedAt});
+   notifyUser(o.sellerPhone,"Paiement confirmé","Le paiement de la commande "+o.productTitle+" est confirmé. Vous pouvez accepter la commande.",o.id);
+   notifyUser(o.buyerPhone,"Paiement confirmé","Votre paiement pour "+o.productTitle+" a été confirmé.",o.id);
+   save();
+ }
+ if(status==="picked_up"){o.yangoStatus="Colis récupéré";o.pickedUpAt=Date.now();o.tracking=o.tracking||[];o.tracking.push({label:"Colis récupéré par Yango",date:new Date().toLocaleString("fr-FR")});notifyUser(o.buyerPhone,"Colis expédié","Yango a récupéré votre article "+o.productTitle+".",o.id);notifyUser(o.sellerPhone,"Colis récupéré","Yango a récupéré le colis de la commande "+o.productTitle+".",o.id);}
+ if(status==="delivered"){o.yangoStatus="Livré";o.deliveredAt=Date.now();o.tracking=o.tracking||[];o.tracking.push({label:"Colis livré à l'acheteur",date:new Date().toLocaleString("fr-FR")});notifyUser(o.buyerPhone,"Colis livré","Votre article "+o.productTitle+" a été livré. Vérifiez sa conformité puis validez la réception.",o.id);notifyUser(o.sellerPhone,"Article livré","Votre article "+o.productTitle+" a été livré. En attente de validation de l'acheteur.",o.id);}
+ if(status==="refunded"){
+   o.refundedAt=new Date().toLocaleString("fr-FR");
+   o.tracking=o.tracking||[];o.tracking.push({label:"Remboursement confirmé par l'administration",date:o.refundedAt});
+   const product=items.find(p=>p.id===o.productId);if(product&&product.status==="sold")delete product.status;
+   notifyUser(o.buyerPhone,"Remboursement confirmé","Le remboursement de "+money(o.refundAmount||0)+" pour "+o.productTitle+" a été marqué comme effectué.",o.id);
+ }
+ try{
+  await vd225PersistOrderForCurrentUser(o);
+  const recipientIds=[o.buyerId,o.sellerId].filter(Boolean);
+  for(const recipientId of recipientIds){
+   if(status==="paid")await vd225NotifyOnline(recipientId,"Paiement confirmé","Le paiement de la commande "+o.productTitle+" a été confirmé.",o.supabase_id);
+   if(status==="picked_up")await vd225NotifyOnline(recipientId,"Colis récupéré","Le colis "+o.productTitle+" a été récupéré par Yango.",o.supabase_id);
+   if(status==="delivered")await vd225NotifyOnline(recipientId,"Colis livré","La commande "+o.productTitle+" a été marquée comme livrée.",o.supabase_id);
+   if(status==="refunded")await vd225NotifyOnline(recipientId,"Remboursement traité","Le remboursement de la commande "+o.productTitle+" a été marqué comme effectué.",o.supabase_id);
+  }
+  if((status==="paid"||status==="refunded")&&o.productSupabaseId){
+   const nextProductStatus=status==="paid"?"sold":"available";
+   const {error}=await vd225Supabase.from("products").update({status:nextProductStatus}).eq("id",o.productSupabaseId);
+   if(error)throw error;
+  }
+ }catch(error){
+  o.status=previousStatus;
+  alert("L'action administrative n'a pas été enregistrée dans Supabase : "+error.message);
+  return;
+ }
+ saveOrders(orders);await adminPanel();render();
+}
+function approveSeller(){sellerStatus="approved";save();openModal(`<h2>Vendeur validé ✓</h2><p>Votre espace vendeur est activé. Vous pouvez maintenant ajouter et gérer vos articles.</p><button class="btn" onclick="sellerDashboard()">Ouvrir mon espace vendeur</button><button class="btn light" style="margin-left:6px" onclick="closeModal();openSell()">＋ Ajouter un article</button>`)}
+function myOrders(filter="Toutes"){
+ const orders=getOrders().filter(o=>!user||o.buyerPhone===user.phone||o.buyerName===user.name).sort((a,b)=>b.id-a.id);
+ const filtered=orders.filter(o=>filter==="Toutes"|| (filter==="En cours"? !["accepted","cancelled","canceled","refunded"].includes(o.status):filter==="Finalisées"?o.status==="accepted":["cancelled","canceled","refunded"].includes(o.status)));
+ openModal(`<h2>Mes achats</h2>
+ <div class="tabs"><button class="tab" onclick="myOrders('Toutes')">Toutes</button><button class="tab ${filter==="En cours"?"active":""}" onclick="myOrders('En cours')">En cours</button><button class="tab ${filter==="Finalisées"?"active":""}" onclick="myOrders('Finalisées')">Finalisées</button><button class="tab ${filter==="Annulées"?"active":""}" onclick="myOrders('Annulées')">Annulées</button></div>
+ <div class="market-order-list">${filtered.length?filtered.map(o=>dashboardOrderCard(o,"buyer")).join(""):"<p class='muted'>Aucun achat dans cette rubrique.</p>"}</div>
+ <button class="btn light" onclick="openAccount()">Retour au compte</button>`);
+}
+function dashboardOrderCard(o,role){
+ const image=o.productImage||(items.find(p=>p.id===o.productId)?.image)||"";
+ const statusText=({payment_reported:"Paiement à vérifier",awaiting_payment:"En attente de paiement",paid:"Paiement validé",seller_accepted:"Commande acceptée — préparation",preparing:"En préparation",yango_requested:"Collecte Yango demandée",picked_up:"Commande expédiée et en cours d'acheminement !",delivered:"Livré — validation attendue",accepted:"Commande finalisée",cancelled:"Commande annulée",canceled:"Commande annulée",cancellation_requested:"Annulation demandée — remboursement à traiter",refunded:"Remboursée"})[o.status]||orderStatusLabel(o.status);
+ return `<div class="market-order-card" onclick="orderDetails(${o.id},'${role}')">
+ <div class="market-order-image">${image?`<img src="${image}" alt="${esc(o.productTitle)}">`:"🛍️"}</div>
+ <div class="market-order-info"><strong>${esc(o.productTitle||"Article")}</strong><div class="market-order-price">${money(o.price)}</div><div class="market-order-status">${esc(statusText)}</div></div><div class="market-order-arrow">›</div>
+ </div>`;
+}
+function orderDetails(id,role){
+ const o=getOrders().find(x=>x.id===id);if(!o)return;
+ const image=o.productImage||(items.find(p=>p.id===o.productId)?.image)||"";
+ openModal(`<h2>${role==="buyer"?"Détail de mon achat":"Détail de ma vente"}</h2>
+ <div class="detail-product-image">${image?`<img src="${image}" alt="${esc(o.productTitle)}">`:"🛍️"}</div>
+ <h3>${esc(o.productTitle)}</h3><p><strong>Prix de l'article : ${money(o.price)}</strong><br>Vérification (5 %) : ${money(o.verificationFee||0)}<br>Total payé sur la plateforme : ${money(o.buyerTotal||o.price)}</p><p class="muted">Livraison Yango à régler directement au livreur.</p>
+ <div class="notice"><strong>${esc(orderStatusLabel(o.status))}</strong><br>Référence VD225-${o.id} · ${esc(o.date||"")}</div>
+ <p><strong>Marque :</strong> ${esc(o.productBrand||"Non renseignée")}<br><strong>Catégorie :</strong> ${esc(o.productCategory||"Non renseignée")}<br><strong>État :</strong> ${esc(o.productCondition||"Non renseigné")}<br><strong>Description :</strong> ${esc(o.productDescription||"Non renseignée")}</p>
+ <p><strong>${role==="buyer"?"Vendeur":"Acheteur"} :</strong> ${esc(role==="buyer"?o.seller:o.buyerName)}<br><strong>Téléphone :</strong> ${esc(role==="buyer"?o.sellerPhone:o.buyerPhone)}<br><strong>Livraison :</strong> ${esc(o.delivery||"")}<br><strong>Paiement :</strong> ${esc(o.paymentMethod||"")}</p>
+ ${o.tracking?.length?`<div class="notice"><strong>Suivi de la commande</strong>${o.tracking.map(t=>`<div class="muted">• ${esc(t.label)} — ${esc(t.date)}</div>`).join("")}</div>`:""}
+ ${role==="buyer"&&o.status==="delivered"?`<button class="btn" onclick="acceptOrder(${o.id})">Article conforme — valider la réception</button>`:""}
+ ${role==="buyer"&&["payment_reported","paid","seller_accepted","preparing","yango_requested"].includes(o.status)?`<div class="notice"><strong>Annuler cet achat ?</strong><br>Frais d'annulation : 2,5 % du montant payé (${money(Math.round((o.buyerTotal||o.price)*0.025))}). Remboursement estimé : ${money((o.buyerTotal||o.price)-Math.round((o.buyerTotal||o.price)*0.025))}. La demande sera soumise à l'administration pour traitement.</div><button class="btn light" onclick="requestBuyerCancellation(${o.id})">Demander l'annulation et le remboursement</button>`:""}
+ ${role==="buyer"&&o.status==="cancellation_requested"?`<div class="notice">Votre demande d'annulation est enregistrée. Remboursement estimé : ${money(o.refundAmount||0)}. En attente de traitement par l'administration.</div>`:""}
+ ${role==="buyer"&&o.status==="refunded"?`<div class="notice">Remboursement traité. Frais d'annulation (2,5 %) : ${money(o.cancellationFee||0)}. Montant remboursé : ${money(o.refundAmount||0)}.</div>`:""}
+ ${role==="buyer"&&o.status==="accepted"&&!o.rating?`<p><strong>Évaluez le vendeur</strong></p><div class="field"><label>Note de 1 à 5 étoiles</label><select id="rating-${o.id}"><option value="5">5 — Excellent</option><option value="4">4 — Très bien</option><option value="3">3 — Bien</option><option value="2">2 — Moyen</option><option value="1">1 — Mauvais</option></select></div><div class="field"><label>Commentaire (facultatif)</label><textarea id="review-${o.id}" rows="2"></textarea></div><button class="btn" onclick="rateSeller(${o.id})">Envoyer mon évaluation</button>`:""}
+ ${role==="seller"&&o.status==="paid"?`<button class="btn" onclick="sellerAcceptOrder(${o.id})">Accepter la commande</button>`:""}
+ ${role==="seller"&&["seller_accepted","preparing"].includes(o.status)?`<p>Délai de préparation : ${formatDeadline(o.parcelDeadline)}</p><button class="btn" onclick="sellerMarkReady(${o.id})">Colis prêt — demander Yango</button>`:""}
+ <button class="btn light" onclick="${role==="buyer"?"myOrders()":"sellerDashboard()"}">Retour</button>`);
+}
+async function requestBuyerCancellation(id){
+ let orders=getOrders(),o=orders.find(x=>x.id===id);
+ if(!o||!["payment_reported","paid","seller_accepted","preparing","yango_requested"].includes(o.status)){alert("Cette commande ne peut plus être annulée depuis cet espace.");return}
+ if(!confirm("Confirmer la demande d'annulation ? Des frais de 2,5 % seront retenus sur le montant payé."))return;
+ const paid=Number(o.buyerTotal||o.price||0);
+ o.cancellationFee=Math.round(paid*0.025);
+ o.refundAmount=paid-o.cancellationFee;
+ o.cancellationRate=2.5;
+ o.cancellationRequestedAt=new Date().toLocaleString("fr-FR");
+ o.previousStatus=o.status;
+ o.status="cancellation_requested";
+ o.tracking=o.tracking||[];o.tracking.push({label:"Demande d'annulation et de remboursement envoyée",date:o.cancellationRequestedAt});
+ try{await vd225PersistOrderForCurrentUser(o);if(o.sellerId)await vd225NotifyOnline(o.sellerId,"Annulation demandée","L'acheteur demande l'annulation de la commande "+o.productTitle+".",o.supabase_id);}
+ catch(error){o.status=o.previousStatus;alert("La demande d'annulation n'a pas été synchronisée : "+error.message);return}
+ saveOrders(orders);
+ notifyAdmin("Demande de remboursement","Commande VD225-"+o.id+" : remboursement demandé. Frais 2,5 % : "+money(o.cancellationFee)+".",o.id);
+ notifyUser(o.sellerPhone,"Annulation demandée","L'acheteur demande l'annulation de la commande "+o.productTitle+".",o.id);
+ orderDetails(id,"buyer");
+}
+async function acceptOrder(id){
+ let orders=getOrders(),o=orders.find(x=>x.id===id);if(!o||o.status!=="delivered")return;
+ if(!confirm("Confirmez-vous que l'article reçu correspond aux détails de l'annonce ?"))return;
+ o.status="accepted";o.acceptedAt=new Date().toLocaleString("fr-FR");
+ o.commissionRate=Number(o.commissionRate||10);o.commission=Math.round(o.price*o.commissionRate/100);o.sellerAmount=o.price-o.commission;
+ o.tracking=o.tracking||[];o.tracking.push({label:"Acheteur : article conforme, réception validée",date:o.acceptedAt});
+ try{await vd225PersistOrderForCurrentUser(o);if(o.sellerId)await vd225NotifyOnline(o.sellerId,"Réception validée","L'acheteur a confirmé la réception de "+o.productTitle+".",o.supabase_id);}
+ catch(error){o.status="delivered";alert("La validation n'a pas été synchronisée : "+error.message);return}
+ saveOrders(orders);
+ notifyUser(o.sellerPhone,"Réception validée","L'acheteur a confirmé que l'article "+o.productTitle+" est conforme. Le reversement peut être traité.",o.id);
+ notifyAdmin("Commande finalisée","L'acheteur a validé la réception de "+o.productTitle+".",o.id);
+ openModal(`<h2>Réception confirmée</h2><div class="notice">La réception est validée. Commission plateforme : ${money(o.commission)}. Montant net vendeur : ${money(o.sellerAmount)}.</div><p>Vous pouvez maintenant évaluer le vendeur.</p><button class="btn" onclick="myOrders()">Évaluer le vendeur</button>`);
+}
+function rateSeller(id){
+ let orders=getOrders(),o=orders.find(x=>x.id===id);if(!o||o.status!=="accepted"||o.rating)return;
+ const rating=Number(document.getElementById("rating-"+id).value);
+ const review=document.getElementById("review-"+id).value.trim();
+ o.rating=rating;o.review=review;o.ratedAt=new Date().toLocaleString("fr-FR");
+ saveOrders(orders);
+ openModal(`<h2>Merci pour votre évaluation !</h2><div class="notice">Vous avez attribué ${rating}/5 au vendeur ${esc(o.seller)}.</div><button class="btn" onclick="myOrders()">Retour à mes commandes</button>`);
+}
+render();
+</script>
+</body></html>
