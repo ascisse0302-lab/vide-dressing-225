@@ -52,6 +52,8 @@ jobs:
               "no client-side paid/refunded stock override": 'if((status==="paid"||status==="refunded")&&o.productSupabaseId)' not in html,
               "official Supabase password recovery": "resetPasswordForEmail" in html and "updateUser({password})" in html,
               "password recovery event handled": 'event==="PASSWORD_RECOVERY"' in html,
+              "recovery listener registered before auth initialization": html.index('vd225Supabase.auth.onAuthStateChange((event)=>') < html.index("vd225InitAuth();"),
+              "recovery URL fallback": 'searchParams.get("type")==="recovery"' in html,
               "authenticated sign-in": "signInWithPassword" in html,
               "seller application flow": 'from("seller_applications")' in html and 'status:"pending"' in html,
           }
