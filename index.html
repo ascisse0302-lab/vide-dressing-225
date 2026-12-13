@@ -510,6 +510,7 @@ async function submitOffer(productId){
   const list=getOffers();if(!list.some(x=>x.supabase_id&&x.supabase_id===offer.supabase_id))list.unshift(offer);await saveOffers(list);
   const sellerKey=p.sellerPhone?"user_"+String(p.sellerPhone).replace(/\\s+/g,""):"user_name_"+String(p.seller||"").trim().toLowerCase();
   addNotification(sellerKey,"Nouvelle offre reçue",user.name+" propose "+money(amount)+" pour "+p.title+".",null,offer.id);
+  if(p.sellerId)await vd225NotifyOnline(p.sellerId,"Nouvelle offre reçue",user.name+" propose "+money(amount)+" pour "+p.title+".",null,offer.supabase_id||null);
   notifyAdmin("Nouvelle offre",user.name+" a fait une offre sur "+p.title+".",offer.id);
   openModal(`<h2>Offre envoyée</h2><div class="notice">Votre proposition de ${money(amount)} a été enregistrée et transmise au vendeur. Il pourra l'accepter ou la refuser depuis son espace vendeur.</div><button class="btn" onclick="myOrders()">Voir mes achats</button>`);
  }catch(error){console.error(error);alert("L'offre n'a pas pu être enregistrée. Vérifiez l'espace disponible dans le navigateur puis réessayez.");}
@@ -538,6 +539,7 @@ async function answerOffer(id,status){
  o.status=status;o.answeredAt=new Date().toLocaleString("fr-FR");await saveOffers(list);
  const buyerNotice=status==="accepted"?"Le vendeur a accepté votre offre de "+money(o.amount)+". Vous pouvez maintenant acheter l'article.":"Le vendeur a refusé votre offre pour "+o.productTitle+".";
  notifyUser(o.buyerPhone,status==="accepted"?"Offre acceptée":"Offre refusée",buyerNotice,o.id);
+  if(o.buyerId)await vd225NotifyOnline(o.buyerId,status==="accepted"?"Offre acceptée":"Offre refusée",buyerNotice,null,o.supabase_id||null);
  if(currentOfferProductId!==null){detail(currentOfferProductId)}else{sellerDashboard("Offres")}
 }
 function acceptedOfferFor(productId){
@@ -724,6 +726,7 @@ async function confirmBuy(id,offerId=null){
  let orders=getOrders();orders.unshift(order);saveOrders(orders);
  if(offer){offer.status="converted_to_order";await saveOffers(getOffers().map(x=>x.id===offer.id?offer:x))}
  notifyUser(order.sellerPhone,"Nouvel achat reçu","Une commande de "+order.productTitle+" a été créée. En attente de confirmation du paiement.",order.id);
+  if(order.sellerId)await vd225NotifyOnline(order.sellerId,"Nouvel achat reçu","Une commande de "+order.productTitle+" a été créée. En attente de confirmation du paiement.",order.supabase_id||null);
  notifyAdmin("Nouvelle commande","Commande VD225-"+order.id+" créée. Paiement en attente.",order.id);
  showPaymentStep(order.id);
 }
