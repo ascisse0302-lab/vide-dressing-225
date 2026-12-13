@@ -312,11 +312,11 @@ async function vd225CreateOfferOnline(product, amount){
 }
 async function vd225UpdateOfferOnline(offer,status){
  if(!offer.supabase_id)return;
- const {data,error}=await vd225Supabase.from("offers").update({
-  status,answered_at:new Date().toISOString()
- }).eq("id",offer.supabase_id).eq("seller_id",user.id).eq("status","pending").select("*").maybeSingle();
+ const {data,error}=await vd225Supabase.rpc("vd225_update_offer",{
+  p_offer_id:offer.supabase_id,p_status:status
+ });
  if(error)throw error;
- if(!data)throw new Error("Cette offre a déjà été traitée ou ne vous appartient pas.");
+ if(data!==true)throw new Error("La mise à jour de l'offre n'a pas été confirmée par Supabase.");
 }
 const seed=[
 {id:1,title:"Polo classique",brand:"Lacoste",category:"Vêtements",state:"Très bon état",price:12000,city:"Abidjan",seller:"Awa",emoji:"👕",desc:"Polo propre, peu porté. Taille M.",approved:true},
