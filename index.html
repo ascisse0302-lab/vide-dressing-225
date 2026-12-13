@@ -791,7 +791,7 @@ async function showSellerApplication(){
 function openProductForm(productId){
  if(!user||user.role!=="seller"){alert("La modification est réservée au vendeur.");return}
  const p=productId==null?null:items.find(x=>x.id===productId);
- if(productId!=null&&(!p||((p.sellerPhone&&p.sellerPhone!==user?.phone)||(!p.sellerPhone&&p.seller!==user?.name)))){alert("Vous ne pouvez modifier que vos propres articles.");return}
+ if(productId!=null&&(!p||(p.sellerId!==user?.id&&((p.sellerPhone&&p.sellerPhone!==user?.phone)||(!p.sellerPhone&&p.seller!==user?.name))))){alert("Vous ne pouvez modifier que vos propres articles.");return}
  openModal(`<h2>${p?"Modifier mon article":"Publier un article"}</h2><div class="form-grid"><div class="field wide"><label>Titre de l'article *</label><input id="pTitle" placeholder="Ex. Polo Lacoste"></div><div class="field"><label>Marque</label><input id="pBrand" placeholder="Marque"></div><div class="field"><label>Prix (FCFA) *</label><input id="pPrice" type="number" min="100" placeholder="10000"></div><div class="field"><label>Catégorie</label><select id="pCat"><option>Vêtements</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Maison</option></select></div><div class="field"><label>État</label><select id="pState"><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Très bon état</option><option>Bon état</option></select></div><div class="field"><label>Ville</label><input id="pCity" placeholder="Abidjan"></div><div class="field wide"><label>Photos de l'article (maximum 5)</label><input id="pImage" type="file" accept="image/*" multiple onchange="checkProductImages()"><small class="muted">${p?"Sélectionner de nouvelles photos remplacera les photos actuelles. Laissez vide pour les conserver.":"Ajoutez jusqu'à 5 photos pour présenter votre article sous différents angles."}</small><div id="pImageCount" class="muted">${p?(p.images?.length|| (p.image?1:0))+" / 5 photo(s) actuelle(s)":"0 / 5 photo(s) sélectionnée(s)"}</div></div><div class="field wide"><label>Description</label><textarea id="pDesc" rows="3" placeholder="Décrivez votre article..."></textarea></div></div><div class="notice">Vous pouvez ajouter jusqu'à 5 photos à votre annonce.</div><br><button class="btn" onclick="publish(${p?productId:"null"})">${p?"Enregistrer les modifications":"Publier l'article"}</button>`);
  if(p){
   document.getElementById("pTitle").value=p.title||"";
@@ -1051,8 +1051,8 @@ function formatDeadline(ts){
 async function sellerDashboard(section="Ventes",filter="Toutes"){
  await offersStorageReady;
  if(sellerStatus!=="approved"){openSellerTab();return}
- const mine=items.filter(p=>(p.sellerPhone&&p.sellerPhone===user?.phone)||(!p.sellerPhone&&p.seller===user?.name));
- const sellerOrders=getOrders().filter(o=>o.seller===user?.name||o.sellerPhone===user?.phone).sort((a,b)=>b.id-a.id);
+ const mine=items.filter(p=>p.sellerId===user?.id||(p.sellerPhone&&p.sellerPhone===user?.phone)||(!p.sellerPhone&&p.seller===user?.name));
+ const sellerOrders=getOrders().filter(o=>o.sellerId===user?.id||o.seller===user?.name||o.sellerPhone===user?.phone).sort((a,b)=>(Number(b.id)-Number(a.id))||String(b.id).localeCompare(String(a.id)));
  const alerts=sellerOrders.filter(o=>o.status==="paid");
  const filtered=sellerOrders.filter(o=>filter==="Toutes"||(filter==="En cours"?!["accepted","cancelled","canceled","refunded"].includes(o.status):filter==="Finalisées"?o.status==="accepted":["cancelled","canceled","refunded"].includes(o.status)));
  openModal(`${profileHeader("Espace vendeur",user.profilePhoto,user.name)}${notificationButton("seller")}<h2>Mon espace vendeur</h2>
@@ -1094,7 +1094,7 @@ async function sellerMarkReady(orderId){
 async function deleteProduct(id){
  if(!user||user.role!=="seller"){alert("La suppression est réservée au vendeur.");return}
  const owned=items.find(p=>p.id===id);
- if(!owned||((owned.sellerPhone&&owned.sellerPhone!==user.phone)||(!owned.sellerPhone&&owned.seller!==user.name))){alert("Vous ne pouvez supprimer que vos propres articles.");return}
+ if(!owned||(owned.sellerId!==user.id&&((owned.sellerPhone&&owned.sellerPhone!==user.phone)||(!owned.sellerPhone&&owned.seller!==user.name)))){alert("Vous ne pouvez supprimer que vos propres articles.");return}
  if(!confirm("Supprimer cette annonce ?"))return;
  try{
   if(owned.supabase_id){const {error}=await vd225Supabase.from("products").delete().eq("id",owned.supabase_id);if(error)throw error;}
@@ -1320,7 +1320,7 @@ async function adminOrderAction(id,status){
 }
 function approveSeller(){showSellerApplication()}
 function myOrders(filter="Toutes"){
- const orders=getOrders().filter(o=>!user||o.buyerId===user.id||o.buyerPhone===user.phone||o.buyerName===user.name).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+ const orders=getOrders().filter(o=>!user||o.buyerId===user.id||o.buyerPhone===user.phone||o.buyerName===user.name).sort((a,b)=>(Number(b.id)-Number(a.id))||String(b.id).localeCompare(String(a.id)));
  const filtered=orders.filter(o=>filter==="Toutes"|| (filter==="En cours"? !["accepted","cancelled","canceled","refunded"].includes(o.status):filter==="Finalisées"?o.status==="accepted":["cancelled","canceled","refunded"].includes(o.status)));
  openModal(`<h2>Mes achats</h2>
  <div class="tabs"><button class="tab" onclick="myOrders('Toutes')">Toutes</button><button class="tab ${filter==="En cours"?"active":""}" onclick="myOrders('En cours')">En cours</button><button class="tab ${filter==="Finalisées"?"active":""}" onclick="myOrders('Finalisées')">Finalisées</button><button class="tab ${filter==="Annulées"?"active":""}" onclick="myOrders('Annulées')">Annulées</button></div>
@@ -1330,13 +1330,13 @@ function myOrders(filter="Toutes"){
 function dashboardOrderCard(o,role){
  const image=o.productImage||(items.find(p=>p.id===o.productId)?.image)||"";
  const statusText=({payment_reported:"Paiement à vérifier",awaiting_payment:"En attente de paiement",paid:"Paiement validé",seller_accepted:"Commande acceptée — préparation",preparing:"En préparation",yango_requested:"Collecte Yango demandée",picked_up:"Commande expédiée et en cours d'acheminement !",delivered:"Livré — validation attendue",accepted:"Commande finalisée",cancelled:"Commande annulée",canceled:"Commande annulée",cancellation_requested:"Annulation demandée — remboursement à traiter",refunded:"Remboursée"})[o.status]||orderStatusLabel(o.status);
- return `<div class="market-order-card" onclick="orderDetails(${o.id},'${role}')">
+ return `<div class="market-order-card" onclick="orderDetails('${o.id}','${role}')">
  <div class="market-order-image">${image?`<img src="${image}" alt="${esc(o.productTitle)}">`:"🛍️"}</div>
  <div class="market-order-info"><strong>${esc(o.productTitle||"Article")}</strong><div class="market-order-price">${money(o.price)}</div><div class="market-order-status">${esc(statusText)}</div></div><div class="market-order-arrow">›</div>
  </div>`;
 }
 function orderDetails(id,role){
- const o=getOrders().find(x=>x.id===id);if(!o)return;
+ const o=getOrders().find(x=>String(x.id)===String(id));if(!o)return;
  const image=o.productImage||(items.find(p=>p.id===o.productId)?.image)||"";
  openModal(`<h2>${role==="buyer"?"Détail de mon achat":"Détail de ma vente"}</h2>
  <div class="detail-product-image">${image?`<img src="${image}" alt="${esc(o.productTitle)}">`:"🛍️"}</div>
