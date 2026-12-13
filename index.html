@@ -1081,7 +1081,7 @@ async function sellerAcceptOrder(orderId){
  notifyUser(o.buyerPhone,"Commande acceptée","Le vendeur a accepté votre commande "+o.productTitle+" et prépare le colis.",o.id);
  sellerDashboard();
 }
-async function sellerMarkReady(orderId){
+async async function sellerMarkReady(orderId){
  let orders=getOrders(),o=orders.find(x=>x.id===orderId);
  if(!o||!["seller_accepted","preparing"].includes(o.status))return;
  o.status="yango_requested";o.yangoProvider="Yango";o.yangoStatus="Demande de collecte simulée";o.parcelReadyAt=Date.now();
