@@ -163,22 +163,30 @@ let vd225AuthReady=false;
 async function vd225LoadProfile(authUser){
  let {data,error}=await vd225Supabase.from("profiles").select("*").eq("id",authUser.id).maybeSingle();
  if(error) throw error;
- if(!data) throw new Error("Profil non trouvé. Vérifiez que le script SQL de création des profils a bien été exécuté.");
- if(authUser.user_metadata?.requested_role==="seller"&&data.role==="buyer"){
-  const promoted=await vd225Supabase.rpc("become_seller");
-  if(promoted.error) throw promoted.error;
-  const refreshed=await vd225Supabase.from("profiles").select("*").eq("id",authUser.id).single();
-  if(refreshed.error) throw refreshed.error;
-  data=refreshed.data;
- }
+ if(!data) throw new Error("Profil non trouvé. Vérifiez que le déclencheur de création des profils Supabase est actif.");
  user={id:authUser.id,name:data.full_name||authUser.user_metadata?.full_name||"Utilisateur",email:authUser.email||"",phone:data.phone||authUser.user_metadata?.phone||"",city:data.city||authUser.user_metadata?.city||"Abidjan",role:data.role||"buyer",profilePhoto:data.avatar_url||""};
- sellerStatus=user.role==="seller"?"approved":"none";
+ if(user.role==="buyer"&&authUser.user_metadata?.requested_role==="seller"){
+  const {data:existing,error:lookupError}=await vd225Supabase.from("seller_applications").select("id,status").eq("user_id",authUser.id).maybeSingle();
+  if(lookupError)throw lookupError;
+  if(!existing){
+   const {error:requestError}=await vd225Supabase.from("seller_applications").insert({user_id:authUser.id,full_name:user.name,phone:user.phone||"",city:user.city||"Abidjan",status:"pending"});
+   if(requestError)throw requestError;
+  }
+ }
+ let applicationStatus=null;
+ if(user.role==="buyer"){
+  const {data:application,error:applicationError}=await vd225Supabase.from("seller_applications").select("status").eq("user_id",authUser.id).maybeSingle();
+  if(applicationError)throw applicationError;
+  applicationStatus=application?.status||null;
+ }
+ sellerStatus=user.role==="seller"?"approved":applicationStatus==="pending"?"pending":"none";
  save();syncAuthNav();
 }
 async function vd225InitAuth(){
  try{
   const {data,error}=await vd225Supabase.auth.getSession(); if(error)throw error;
   if(data.session) await vd225LoadProfile(data.session.user);
+  else{user=null;sellerStatus="none";save();syncAuthNav()}
   vd225AuthReady=true;
   if(data.session){try{await vd225SyncProducts();await vd225SyncOffers();await vd225SyncOrders();await vd225SyncFavorites();await vd225SyncNotifications()}catch(e){console.error("Synchronisation des données:",e)}}
   render();
@@ -188,7 +196,7 @@ async function vd225InitAuth(){
    }
    else{user=null;sellerStatus="none";save();syncAuthNav()}
   });
- }catch(e){console.error("Supabase Auth:",e);alert("Connexion Supabase : "+(e.message||"erreur"))}
+ }catch(e){user=null;sellerStatus="none";save();syncAuthNav();console.error("Supabase Auth:",e);alert("Connexion Supabase : "+(e.message||"erreur"))}
 }
 
 vd225InitAuth();
@@ -502,10 +510,6 @@ async function submitOffer(productId){
   const list=getOffers();if(!list.some(x=>x.supabase_id&&x.supabase_id===offer.supabase_id))list.unshift(offer);await saveOffers(list);
   const sellerKey=p.sellerPhone?"user_"+String(p.sellerPhone).replace(/\\s+/g,""):"user_name_"+String(p.seller||"").trim().toLowerCase();
   addNotification(sellerKey,"Nouvelle offre reçue",user.name+" propose "+money(amount)+" pour "+p.title+".",null,offer.id);
-  if(user?.id&&p.sellerId){
-   const {error:notifError}=await vd225Supabase.from("notifications").insert({user_id:p.sellerId,title:"Nouvelle offre reçue",message:user.name+" propose "+money(amount)+" pour "+p.title+".",related_offer_id:offer.supabase_id});
-   if(notifError)console.warn("Notification en ligne non enregistrée:",notifError.message);
-  }
   notifyAdmin("Nouvelle offre",user.name+" a fait une offre sur "+p.title+".",offer.id);
   openModal(`<h2>Offre envoyée</h2><div class="notice">Votre proposition de ${money(amount)} a été enregistrée et transmise au vendeur. Il pourra l'accepter ou la refuser depuis son espace vendeur.</div><button class="btn" onclick="myOrders()">Voir mes achats</button>`);
  }catch(error){console.error(error);alert("L'offre n'a pas pu être enregistrée. Vérifiez l'espace disponible dans le navigateur puis réessayez.");}
@@ -534,10 +538,6 @@ async function answerOffer(id,status){
  o.status=status;o.answeredAt=new Date().toLocaleString("fr-FR");await saveOffers(list);
  const buyerNotice=status==="accepted"?"Le vendeur a accepté votre offre de "+money(o.amount)+". Vous pouvez maintenant acheter l'article.":"Le vendeur a refusé votre offre pour "+o.productTitle+".";
  notifyUser(o.buyerPhone,status==="accepted"?"Offre acceptée":"Offre refusée",buyerNotice,o.id);
- if(user?.id&&o.buyerId){
-  const {error:notifError}=await vd225Supabase.from("notifications").insert({user_id:o.buyerId,title:status==="accepted"?"Offre acceptée":"Offre refusée",message:buyerNotice,related_offer_id:o.supabase_id});
-  if(notifError)console.warn("Notification acheteur non enregistrée:",notifError.message);
- }
  if(currentOfferProductId!==null){detail(currentOfferProductId)}else{sellerDashboard("Offres")}
 }
 function acceptedOfferFor(productId){
@@ -589,7 +589,7 @@ async function vd225PersistAndNotify(order, title, message, recipientId){
 function vd225OrderFromRow(row){
  const e=row.extra||{};
  return {
-  id:row.id,supabase_id:row.id,localOrderId:e.local_order_id||row.id,
+  id:e.local_order_id?(Number(e.local_order_id)||e.local_order_id):row.id,supabase_id:row.id,localOrderId:e.local_order_id||row.id,
   productId:e.local_product_id||row.product_id,productSupabaseId:row.product_id,
   offerId:row.offer_id,offerSupabaseId:row.offer_id,
   productTitle:row.product_title,productImage:row.product_image||"",
@@ -677,7 +677,7 @@ async function vd225SyncNotifications(){
   id:"remote_"+r.id,supabase_id:r.id,title:r.title||"Notification",
   message:r.message||"",orderId:r.related_order_id||null,
   offerId:r.related_offer_id||null,date:r.created_at?new Date(r.created_at).toLocaleString("fr-FR"):"",
-  read:!!(r.is_read||r.read)
+  read:!!r.read_at
  }));
  const key=notificationKeyForAccount(user);
  const local=getNotifications(key).filter(n=>!n.supabase_id);
@@ -751,16 +751,42 @@ async function simulateBuyerPayment(orderId){
  saveOrders(orders);
  openModal(`<h2>Paiement en cours de vérification</h2><div class="notice">Votre paiement a été signalé. Dès que le compte marchand reçoit la confirmation du prestataire, la commande sera automatiquement transmise au vendeur.</div><button class="btn" onclick="myOrders()">Voir ma commande</button>`);
 }
-function openSellerTab(){
- if(!user){openAccount();return}
- if(sellerStatus==="approved"){sellerDashboard();return}
- openModal(`<h2>Activer l'espace vendeur</h2>
- <p>Vous êtes actuellement inscrit comme acheteur. Vous pouvez activer gratuitement votre espace vendeur, sans condition ni validation préalable.</p>
- <button class="btn" onclick="activateSeller()">Activer mon espace vendeur</button>`);
+async function openSellerTab(){
+ if(!user?.id){showSignIn();return}
+ if(user.role==="seller"){sellerStatus="approved";sellerDashboard();return}
+ await showSellerApplication();
 }
-function openSell(){
- if(sellerStatus!=="approved"){openModal(`<h2>Devenir vendeur</h2>${sellerStatus==="pending"?'<div class="notice">Votre espace vendeur est en cours d’activation.</div>':`<p>Créez gratuitement votre espace vendeur : aucune validation préalable n'est nécessaire au lancement.</p><div class="field"><label>Nom complet</label><input id="sellerName" placeholder="Nom et prénom"></div><div class="field"><label>Téléphone</label><input id="sellerPhone" placeholder="07 xx xx xx xx"></div><div class="field"><label>Ville</label><input id="sellerCity" placeholder="Votre ville"></div><button class="btn" onclick="requestSeller()">Créer gratuitement mon compte vendeur</button>`}`);return}
- openProductForm(null);
+async function openSell(){
+ if(!user?.id){showSignIn();return}
+ if(user.role==="seller"){openProductForm(null);return}
+ await showSellerApplication();
+}
+async function showSellerApplication(){
+ if(!user?.id||!vd225AuthReady){showSignIn();return}
+ const {data:application,error}=await vd225Supabase.from("seller_applications").select("id,status,full_name,phone,city").eq("user_id",user.id).maybeSingle();
+ if(error){alert("Impossible de vérifier votre demande vendeur : "+error.message);return}
+ if(application?.status==="pending"){
+  sellerStatus="pending";save();
+  openModal(`<h2>Demande vendeur en cours</h2><div class="notice">Votre demande a bien été enregistrée. Un administrateur doit valider votre espace vendeur avant la publication d'articles.</div><p><strong>${esc(application.full_name)}</strong><br>${esc(application.phone)} · ${esc(application.city)}</p><button class="btn light" onclick="openAccount()">Retour à mon compte</button>`);
+  return;
+ }
+ if(user.role==="seller"){
+  sellerStatus="approved";save();sellerDashboard();return;
+ }
+ if(application?.status==="approved"){
+  const {data:profile,error:profileError}=await vd225Supabase.from("profiles").select("role").eq("id",user.id).single();
+  if(profileError){alert("Impossible de vérifier votre statut vendeur : "+profileError.message);return}
+  if(profile.role==="seller"){
+   user.role="seller";sellerStatus="approved";save();sellerDashboard();return;
+  }
+  alert("La demande est marquée comme approuvée, mais le profil n'a pas reçu le rôle vendeur. L'administrateur doit vérifier la validation.");return;
+ }
+ openModal(`<h2>${application?.status==="rejected"?"Modifier ma demande vendeur":"Devenir vendeur"}</h2>
+ <p>Votre demande sera transmise à l'administration pour validation. Votre compte acheteur et vos données seront conservés.</p>
+ <div class="field"><label>Nom complet *</label><input id="sellerName" value="${esc(user.name||"")}" placeholder="Nom et prénom"></div>
+ <div class="field"><label>Téléphone *</label><input id="sellerPhone" value="${esc(user.phone||"")}" placeholder="07 xx xx xx xx"></div>
+ <div class="field"><label>Ville *</label><input id="sellerCity" value="${esc(user.city||"")}" placeholder="Votre ville"></div>
+ <button class="btn" onclick="requestSeller()">Envoyer ma demande</button>`);
 }
 function openProductForm(productId){
  if(!user||user.role!=="seller"){alert("La modification est réservée au vendeur.");return}
@@ -777,15 +803,36 @@ function openProductForm(productId){
   document.getElementById("pDesc").value=p.desc||"";
  }
 }
-function requestSeller(){
- let n=(document.getElementById("sellerName")?.value||"").trim();
- let phone=(document.getElementById("sellerPhone")?.value||"").trim();
- let city=(document.getElementById("sellerCity")?.value||"").trim();
+async function requestSeller(){
+ if(!user?.id||!vd225AuthReady){alert("Connectez-vous avant de demander un espace vendeur.");showSignIn();return}
+ const n=(document.getElementById("sellerName")?.value||user.name||"").trim();
+ const phone=(document.getElementById("sellerPhone")?.value||user.phone||"").trim();
+ const city=(document.getElementById("sellerCity")?.value||user.city||"").trim();
  if(!n||!phone||!city){alert("Veuillez remplir votre nom, téléphone et ville.");return}
- user={name:n,phone:phone,city:city,role:"seller"};
- sellerStatus="approved";
- save();
- sellerDashboard();
+ try{
+  const {error:profileError}=await vd225Supabase.from("profiles").update({full_name:n,phone,city}).eq("id",user.id);
+  if(profileError)throw profileError;
+  const {data:existing,error:lookupError}=await vd225Supabase.from("seller_applications").select("id,status").eq("user_id",user.id).maybeSingle();
+  if(lookupError)throw lookupError;
+  if(existing?.status==="pending"){
+   sellerStatus="pending";openSellerTab();return;
+  }
+  if(existing?.status==="approved"){
+   const {data:profile,error:profileError}=await vd225Supabase.from("profiles").select("role").eq("id",user.id).single();
+   if(profileError)throw profileError;
+   if(profile.role==="seller"){user.role="seller";sellerStatus="approved";save();sellerDashboard();return;}
+   throw new Error("Votre demande est approuvée, mais le profil n'a pas reçu le rôle vendeur. Contactez l'administration.");
+  }
+  let result;
+  if(existing?.status==="rejected"){
+   result=await vd225Supabase.from("seller_applications").update({full_name:n,phone,city,status:"pending",updated_at:new Date().toISOString()}).eq("id",existing.id);
+  }else{
+   result=await vd225Supabase.from("seller_applications").insert({user_id:user.id,full_name:n,phone,city,status:"pending"});
+  }
+  if(result.error)throw result.error;
+  user={...user,name:n,phone,city};sellerStatus="pending";save();syncAuthNav();
+  openModal(`<h2>Demande envoyée</h2><div class="notice">Votre demande d'ouverture d'espace vendeur est enregistrée dans Supabase. Elle sera activée après validation par l'administration.</div><button class="btn" onclick="openAccount()">Retour à mon compte</button>`);
+ }catch(error){alert("La demande vendeur n'a pas été enregistrée : "+error.message)}
 }
 function checkProductImages(){
  const input=document.getElementById("pImage");
@@ -871,34 +918,43 @@ function notifyUser(phone,title,message,orderId){if(phone)addNotification("user_
 function notifyAdmin(title,message,orderId){addNotification("admin",title,message,orderId)}
 async function vd225NotifyOnline(userId,title,message,relatedOrderId=null,relatedOfferId=null){
  if(!userId)return;
- const {error}=await vd225Supabase.from("notifications").insert({
-  user_id:userId,title,message,related_order_id:relatedOrderId,related_offer_id:relatedOfferId
+ const {error}=await vd225Supabase.rpc("vd225_create_notification",{
+  p_user_id:userId,p_title:title,p_message:message,
+  p_related_order_id:relatedOrderId,p_related_offer_id:relatedOfferId
  });
  if(error)console.warn("Notification distante non enregistrée:",error.message);
 }
 function notificationCount(key){return getNotifications(key).filter(n=>!n.read).length}
-function showNotifications(role){
+async function showNotifications(role){
+ if(user?.id){try{await vd225SyncNotifications()}catch(error){console.warn("Actualisation des notifications impossible:",error.message)}}
  const key=role==="admin"?"admin":notificationKeyForAccount(user);
  const list=getNotifications(key);
+ const unreadRemote=list.filter(n=>n.supabase_id&&!n.read).map(n=>n.supabase_id);
+ if(user?.id&&unreadRemote.length){
+  const {error}=await vd225Supabase.from("notifications").update({read_at:new Date().toISOString()}).in("id",unreadRemote).eq("user_id",user.id);
+  if(error)console.warn("Lecture des notifications non synchronisée:",error.message);
+ }
  list.forEach(n=>n.read=true);
  localStorage.setItem("vd225_notifications_"+key,JSON.stringify(list));
- openModal(`<h2>Notifications</h2>${list.length?list.map(n=>`<div class="notice" style="margin:9px 0"><strong>${esc(n.title)}</strong><div>${esc(n.message)}</div><div class="muted">${esc(n.date)}</div>${n.offerId?`<button class="btn light small" onclick="openOfferNotification(${n.offerId})">Voir l'article et l'offre</button>`:n.orderId?`<button class="btn light small" onclick="${role==="admin"?"adminPanel()":role==="seller"?"sellerDashboard()":"myOrders()"}">Voir la commande VD225-${n.orderId}</button>`:""}</div>`).join(""):"<p class='muted'>Aucune notification pour le moment.</p>"}<button class="btn light" onclick="${role==="admin"?"adminPanel()":role==="seller"?"sellerDashboard()":"openAccount()"}">Retour</button>`);
+ openModal(`<h2>Notifications</h2>${list.length?list.map(n=>`<div class="notice" style="margin:9px 0"><strong>${esc(n.title)}</strong><div>${esc(n.message)}</div><div class="muted">${esc(n.date)}</div>${n.offerId?`<button class="btn light small" onclick="openOfferNotification(${n.offerId})">Voir l'article et l'offre</button>`:n.orderId?`<button class="btn light small" onclick="${role==="admin"?"adminPanel()":role==="seller"?"sellerDashboard()":"myOrders()"}">Voir mes commandes</button>`:""}</div>`).join(""):"<p class='muted'>Aucune notification pour le moment.</p>"}<button class="btn light" onclick="${role==="admin"?"adminPanel()":role==="seller"?"sellerDashboard()":"openAccount()"}">Retour</button>`);
 }
 async function openOfferNotification(offerId){
  await offersStorageReady;
- const o=getOffers().find(x=>x.id===offerId);
+ const o=getOffers().find(x=>String(x.id)===String(offerId)||String(x.supabase_id)===String(offerId));
  if(!o){alert("Cette offre est introuvable.");return}
- if(o.sellerPhone!==user?.phone&&o.seller!==user?.name){alert("Cette offre ne vous est pas destinée.");return}
- const p=items.find(x=>x.id===o.productId);
+ const isSeller=o.sellerId===user?.id||o.sellerPhone===user?.phone||o.seller===user?.name;
+ const isBuyer=o.buyerId===user?.id||o.buyerPhone===user?.phone;
+ if(!isSeller&&!isBuyer){alert("Cette offre ne vous est pas destinée.");return}
+ const p=items.find(x=>String(x.id)===String(o.productId)||String(x.supabase_id)===String(o.productId));
  const image=o.productImage||(p&&p.image)||"";
  currentOfferProductId=o.productId;
- openModal(`<h2>Offre reçue</h2>
+ openModal(`<h2>${isSeller?"Offre reçue":"Votre offre"}</h2>
   <div class="photo" style="border-radius:12px;margin-bottom:14px">${image?`<img src="${image}" alt="${esc(o.productTitle)}">`:"<div style='padding:35px;text-align:center'>🛍️</div>"}</div>
   <h3>${esc(o.productTitle)}</h3>
   <div class="offer-inbox-prices"><div>Offre proposée<strong>${money(o.amount)}</strong></div><div>Prix affiché<strong>${money(o.listedPrice)}</strong></div></div>
   <p class="muted">Acheteur : ${esc(o.buyerName)} · ${esc(o.date)}</p>
   <p><span class="status">${o.status==="pending"?"En attente":o.status==="accepted"?"Acceptée":o.status==="rejected"?"Refusée":"Achat effectué"}</span></p>
-  ${o.status==="pending"?`<div class="offer-inbox-actions"><button class="btn" onclick="answerOffer(${o.id},'accepted')">Accepter l'offre</button><button class="btn light" onclick="answerOffer(${o.id},'rejected')">Refuser l'offre</button></div>`:`<p class="notice">Cette offre a déjà été traitée.</p>`}`);
+  ${isSeller&&o.status==="pending"?`<div class="offer-inbox-actions"><button class="btn" onclick="answerOffer(${o.id},'accepted')">Accepter l'offre</button><button class="btn light" onclick="answerOffer(${o.id},'rejected')">Refuser l'offre</button></div>`:isBuyer&&o.status==="accepted"?`<button class="btn" onclick="buy('${o.productId}',${o.id})">Acheter cet article</button>`:`<p class="notice">${o.status==="pending"?"Votre offre est en attente de réponse.":"Cette offre a déjà été traitée."}</p>`}`);
 }
 function notificationButton(role){
  const key=role==="admin"?"admin":notificationKeyForAccount(user);
@@ -926,7 +982,7 @@ function openAccount(){
  <p>Type de compte : <strong>${role}</strong></p>
  ${sellerStatus==="approved"?'<button class="btn" onclick="sellerDashboard()">Ouvrir mon espace vendeur</button>':''}
  <div class="tabs"><button class="tab" onclick="myOrders()">Mes demandes</button></div>
- <div class="notice">Compte authentifié par Supabase. Les articles, offres et commandes seront raccordés à la base centrale dans les prochaines étapes.</div>
+ <div class="notice">Votre compte est authentifié par Supabase. Les données de la marketplace sont synchronisées avec la base centrale lorsque les opérations correspondantes sont disponibles.</div>
  <br><button class="btn light" onclick="logout()">Se déconnecter</button>`);
 }
 function showSignIn(){
@@ -941,8 +997,7 @@ function showSignUp(){
  openModal(`<h2>Créer mon compte</h2><p>Inscription gratuite sur VIDE DRESSING 225.</p>
  <div class="field"><label>Nom et prénom *</label><input id="newName" autocomplete="name" placeholder="Votre nom complet"></div>
  <div class="field"><label>Adresse e-mail *</label><input id="newEmail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
- <div class="field"><label>Téléphone *</label><input id="newPhone" type="tel" autocomplete="tel" placeholder="07 xx xx xx xx"></div>
- <div class="field"><label>Ville</label><input id="newCity" placeholder="Ex. Abidjan"></div>
+ <div class="field"><label>Téléphone *</label><input id="newPhone" type="tel" autocomplete="tel" placeholder="07 xx xx xx xx"></div> <div class="field"><label>Ville</label><input id="newCity" placeholder="Ex. Abidjan"></div>
  <div class="field"><label>Mot de passe (8 caractères minimum) *</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Choisissez un mot de passe"></div>
  <div class="field"><label>Je souhaite m'inscrire comme *</label><select id="newRole"><option value="buyer">Acheteur</option><option value="seller">Vendeur</option></select></div>
  <div class="notice">Un e-mail de confirmation peut être envoyé avant votre première connexion. Votre téléphone sera conservé dans votre profil.</div>
@@ -985,10 +1040,7 @@ async function updateRecoveredPassword(){
  alert("Mot de passe modifié. Vous pouvez maintenant vous connecter avec ce nouveau mot de passe.");
 }
 function activateSeller(){
- sellerStatus="approved";
- if(user){user.role="seller";}
- save();
- sellerDashboard();
+ showSellerApplication();
 }
 async function logout(){adminAuthenticated=false;await vd225Supabase.auth.signOut();user=null;sellerStatus="none";save();syncAuthNav();showSignIn()}
 function formatDeadline(ts){
@@ -997,7 +1049,8 @@ function formatDeadline(ts){
  return d.toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 }
 async function sellerDashboard(section="Ventes",filter="Toutes"){
- await offersStorageReady; if(sellerStatus!=="approved"){openSellerTab();return}
+ await offersStorageReady;
+ if(sellerStatus!=="approved"){openSellerTab();return}
  const mine=items.filter(p=>(p.sellerPhone&&p.sellerPhone===user?.phone)||(!p.sellerPhone&&p.seller===user?.name));
  const sellerOrders=getOrders().filter(o=>o.seller===user?.name||o.sellerPhone===user?.phone).sort((a,b)=>b.id-a.id);
  const alerts=sellerOrders.filter(o=>o.status==="paid");
@@ -1101,7 +1154,7 @@ async function adminPanel(){
  const adminPhoto=localStorage.getItem("vd225_admin_photo")||"";
  openModal(`${profileHeader("Espace administrateur",adminPhoto,"Administrateur")}${notificationButton("admin")}<div class="field"><label>Modifier la photo de profil administrateur</label><input id="adminProfilePhoto" type="file" accept="image/*"><button class="btn light small" onclick="saveAdminProfilePhoto()">Enregistrer la photo</button></div><h2>Administration — VIDE DRESSING 225</h2>
  <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><button class="btn light small" onclick="adminLogout()">Se déconnecter de l’administration</button></div>
- <div class="notice"><strong>Tableau de bord administrateur (prototype).</strong> Vue centralisée des commandes, paiements, livraisons Yango et comptabilité. En production, cet espace devra être accessible uniquement avec un compte administrateur sécurisé.</div>
+ <div class="notice"><strong>Administration sécurisée.</strong> Accès réservé aux comptes dont le rôle administrateur est vérifié dans Supabase. Les paiements et les réservations Yango restent en mode test tant que leurs prestataires ne sont pas intégrés.</div>
  <div class="grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0">
  <div class="notice"><strong>${orders.length}</strong><br>Total commandes</div>
  <div class="notice"><strong>${pending}</strong><br>Commandes en cours</div>
@@ -1123,29 +1176,52 @@ async function adminPanel(){
  </div>`).join(""):"<p class='muted'>Aucune commande enregistrée.</p>"}
  <button class="btn light" onclick="openAccount()">Retour au compte</button>`);
 }
-function adminUsers(){
+async function adminUsers(){
  if(!adminAuthenticated){adminLogin();return}
- const accounts=getAccounts();
- const buyers=accounts.filter(a=>a.role!=="seller");
- const sellers=accounts.filter(a=>a.role==="seller");
- const renderUsers=(list,role)=>list.length?list.map(a=>`<div class="row" style="display:flex;align-items:center;gap:10px;background:#fff;padding:11px;border:1px solid var(--line);border-radius:10px;margin:8px 0">
- <div class="profile-avatar" style="width:48px;height:48px;flex-basis:48px">${a.profilePhoto?`<img src="${a.profilePhoto}" alt="">`:"👤"}</div>
- <div style="flex:1;min-width:0"><strong>${esc(a.name)}</strong><div class="muted">${esc(a.phone)} · ${esc(a.city||"Ville non renseignée")}</div><div class="muted">${role==="seller"?"Vendeur":"Acheteur"}</div></div>
- <button class="btn light small" onclick="adminResetAccount(${a.id})">Réinitialiser</button>
- </div>`).join(""):"<p class='muted'>Aucun compte dans cette catégorie.</p>";
- openModal(`<h2>Comptes acheteurs et vendeurs</h2>
- <div class="notice">Réinitialiser un compte remplace son mot de passe par <strong>1234</strong> et conserve son nom, son téléphone, sa photo, ses annonces et ses commandes.</div>
- <h3>Acheteurs (${buyers.length})</h3>${renderUsers(buyers,"buyer")}
- <h3>Vendeurs (${sellers.length})</h3>${renderUsers(sellers,"seller")}
- <button class="btn light" onclick="adminPanel()">Retour à l'administration</button>`);
+ if(!(await vd225IsAdmin())){alert("Action réservée à un administrateur Supabase.");return}
+ try{
+  const [profilesResult,applicationsResult]=await Promise.all([
+   vd225Supabase.from("profiles").select("id,full_name,phone,city,role,created_at").order("created_at",{ascending:false}),
+   vd225Supabase.from("seller_applications").select("id,user_id,full_name,phone,city,status,created_at").order("created_at",{ascending:false})
+  ]);
+  if(profilesResult.error)throw profilesResult.error;
+  if(applicationsResult.error)throw applicationsResult.error;
+  const profiles=profilesResult.data||[],applications=applicationsResult.data||[];
+  const pending=applications.filter(a=>a.status==="pending");
+  const sellers=profiles.filter(p=>p.role==="seller");
+  const buyers=profiles.filter(p=>p.role==="buyer");
+  const appRows=pending.length?pending.map(a=>`<div class="row" style="display:block;background:#fff;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0"><strong>${esc(a.full_name)}</strong><div class="muted">${esc(a.phone)} · ${esc(a.city)} · ${new Date(a.created_at).toLocaleDateString("fr-FR")}</div><div class="tabs"><button class="btn small" onclick="adminReviewSellerApplication('${a.id}','approved')">Approuver vendeur</button><button class="btn light small" onclick="adminReviewSellerApplication('${a.id}','rejected')">Refuser</button></div></div>`).join(""):"<p class='muted'>Aucune demande en attente.</p>";
+  const userRows=list=>list.length?list.map(a=>`<div class="row" style="background:#fff;padding:11px;border:1px solid var(--line);border-radius:10px;margin:8px 0"><div style="flex:1;min-width:0"><strong>${esc(a.full_name||"Utilisateur")}</strong><div class="muted">${esc(a.phone||"")} · ${esc(a.city||"Ville non renseignée")}</div></div>${a.role==="seller"?`<button class="btn light small" onclick="adminChangeUserRole('${a.id}','buyer')">Retirer vendeur</button>`:`<span class="status">Acheteur</span>`}</div>`).join(""):"<p class='muted'>Aucun compte.</p>";
+  openModal(`<h2>Comptes utilisateurs — Supabase</h2><div class="notice">Ces listes proviennent directement des profils et demandes enregistrés dans Supabase. Les changements de rôle sont contrôlés par les fonctions sécurisées de la base.</div><h3>Demandes vendeur en attente (${pending.length})</h3>${appRows}<h3>Vendeurs actifs (${sellers.length})</h3>${userRows(sellers)}<h3>Acheteurs (${buyers.length})</h3>${userRows(buyers)}<button class="btn light" onclick="adminPanel()">Retour à l'administration</button>`);
+ }catch(error){openModal(`<h2>Gestion des comptes indisponible</h2><div class="notice">${esc(error.message)}</div><button class="btn light" onclick="adminPanel()">Retour</button>`)}
 }
-function adminResetAccount(id){
- if(!adminAuthenticated)return;
- const accounts=getAccounts(),a=accounts.find(x=>x.id===id);if(!a)return;
- if(!confirm("Réinitialiser le mot de passe de "+a.name+" ? Le nouveau mot de passe sera 1234."))return;
- a.password="1234";saveAccounts(accounts);
- alert("Compte réinitialisé. Mot de passe temporaire : 1234");
- adminUsers();
+async function adminReviewSellerApplication(applicationId,decision){
+ if(!adminAuthenticated||!(await vd225IsAdmin())){alert("Action réservée à un administrateur.");return}
+ try{
+  const {data:application,error:lookupError}=await vd225Supabase.from("seller_applications").select("id,user_id,status").eq("id",applicationId).single();
+  if(lookupError)throw lookupError;
+  if(application.status!=="pending")throw new Error("Cette demande a déjà été traitée.");
+  if(decision==="approved"){
+   const {error:roleError}=await vd225Supabase.rpc("admin_set_seller_role",{p_user_id:application.user_id,p_role:"seller"});
+   if(roleError)throw roleError;
+  }
+  const {error:updateError}=await vd225Supabase.from("seller_applications").update({status:decision,updated_at:new Date().toISOString()}).eq("id",applicationId);
+  if(updateError)throw updateError;
+  await adminUsers();
+ }catch(error){alert("La décision n'a pas été enregistrée : "+error.message)}
+}
+async function adminChangeUserRole(userId,role){
+ if(!adminAuthenticated||!(await vd225IsAdmin())){alert("Action réservée à un administrateur.");return}
+ if(!confirm(role==="buyer"?"Retirer le statut vendeur de ce compte ?":"Confirmer le changement de rôle ?"))return;
+ try{
+  const {error}=await vd225Supabase.rpc("admin_set_seller_role",{p_user_id:userId,p_role:role});
+  if(error)throw error;
+  if(role==="buyer"){
+   const {error:applicationError}=await vd225Supabase.from("seller_applications").update({status:"rejected",updated_at:new Date().toISOString()}).eq("user_id",userId).eq("status","approved");
+   if(applicationError)throw applicationError;
+  }
+  await adminUsers();
+ }catch(error){alert("Modification du rôle impossible : "+error.message)}
 }
 function adminTracking(){
  if(!adminAuthenticated){adminLogin();return}
@@ -1242,9 +1318,9 @@ async function adminOrderAction(id,status){
  }
  saveOrders(orders);await adminPanel();render();
 }
-function approveSeller(){sellerStatus="approved";save();openModal(`<h2>Vendeur validé ✓</h2><p>Votre espace vendeur est activé. Vous pouvez maintenant ajouter et gérer vos articles.</p><button class="btn" onclick="sellerDashboard()">Ouvrir mon espace vendeur</button><button class="btn light" style="margin-left:6px" onclick="closeModal();openSell()">＋ Ajouter un article</button>`)}
+function approveSeller(){showSellerApplication()}
 function myOrders(filter="Toutes"){
- const orders=getOrders().filter(o=>!user||o.buyerPhone===user.phone||o.buyerName===user.name).sort((a,b)=>b.id-a.id);
+ const orders=getOrders().filter(o=>!user||o.buyerId===user.id||o.buyerPhone===user.phone||o.buyerName===user.name).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
  const filtered=orders.filter(o=>filter==="Toutes"|| (filter==="En cours"? !["accepted","cancelled","canceled","refunded"].includes(o.status):filter==="Finalisées"?o.status==="accepted":["cancelled","canceled","refunded"].includes(o.status)));
  openModal(`<h2>Mes achats</h2>
  <div class="tabs"><button class="tab" onclick="myOrders('Toutes')">Toutes</button><button class="tab ${filter==="En cours"?"active":""}" onclick="myOrders('En cours')">En cours</button><button class="tab ${filter==="Finalisées"?"active":""}" onclick="myOrders('Finalisées')">Finalisées</button><button class="tab ${filter==="Annulées"?"active":""}" onclick="myOrders('Annulées')">Annulées</button></div>
