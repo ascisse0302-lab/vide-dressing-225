@@ -2,29 +2,31 @@
 
 Marketplace de seconde main en Côte d'Ivoire — projet FRIPERIE DE LUXE.
 
-## Déploiement
+## Environnements
 
-- Hébergement cible : Netlify.
-- Répertoire de publication : racine du dépôt.
-- Fichier d'entrée attendu : `index.html`.
-- La configuration `netlify.toml` définit la publication à la racine et le repli des routes vers `index.html`.
+- Production : projet Supabase `jbzkejryejxjmtzlhdny` — ne pas modifier pendant les tests.
+- Préproduction : projet Supabase `lwsjenfurlbklvehskab`.
+- Branche de code de test : `staging-vd225`.
+- Hébergement cible : Netlify, publication à la racine du dépôt (`index.html`).
+- Le déploiement de préproduction doit être séparé du site de production.
 
-## Backend Supabase
+## Backend de préproduction
 
-- Projet : `jbzkejryejxjmtzlhdny`.
-- Tables métier : `profiles`, `products`, `offers`, `orders`, `notifications`, `favorites`.
-- La sécurité RLS est activée sur les six tables.
-- La base limite à trois offres par acheteur et par article, bloque l'auto-offre et génère les notifications d'offre côté serveur.
-- La base limite les annonces à cinq photos maximum. Le stockage accepte JPEG, PNG et WebP jusqu'à 5 Mo par fichier.
-- Les comptes nouvellement créés reçoivent le rôle acheteur par défaut.
-- Le passage au rôle vendeur doit être accordé par un administrateur ; l'auto-promotion a été désactivée. Une fonction RPC réservée aux administrateurs permet de valider ou retirer le rôle vendeur.
-- La fonction Edge `smooth-task` est désactivée fonctionnellement (réponse HTTP 410) et exige un JWT.
+- Projet Supabase : `lwsjenfurlbklvehskab` (région eu-west-3).
+- Tables métier : `profiles`, `products`, `offers`, `orders`, `notifications`, `favorites`, `seller_applications`.
+- RLS activée sur les sept tables.
+- Trois offres maximum par acheteur et par article, contrôlées par déclencheur SQL.
+- Cinq photos maximum par annonce ; stockage public des images dans `vd225-images`, JPEG/PNG/WebP, 5 Mo maximum par fichier.
+- Les comptes créés reçoivent le rôle acheteur par défaut.
+- Le rôle vendeur doit être approuvé par un administrateur.
+- Les fonctions RPC de commande, d'offre et de notification appliquent des contrôles d'accès.
 
-## Limites connues de la version actuelle
+## Limites connues avant les tests
 
-- Le fichier applicatif `index.html` doit encore être ajouté au dépôt avant le déploiement Netlify.
-- Les paiements Orange Money, MTN et Wave ne sont pas encore connectés à des API marchandes : ne pas considérer un paiement comme confirmé sur la seule base d'un écran ou d'une déclaration.
-- La livraison Yango reste une simulation et nécessite une intégration officielle.
-- Les tests de bout en bout (inscription, publication d'article, photos, offres, commandes et administration) restent à effectuer sur l'URL de préproduction.
+- Les tests fonctionnels de bout en bout restent à effectuer : inscription, connexion, demande vendeur, approbation, publication, photos, offres, favoris, commandes et notifications.
+- La configuration email/SMTP de la préproduction doit être vérifiée séparément ; elle ne reprend pas automatiquement les paramètres du projet de production.
+- Les paiements Orange Money, MTN et Wave restent simulés tant que CinetPay n'est pas connecté.
+- La livraison Yango reste simulée et nécessite une intégration officielle.
+- Le site de production Netlify ne doit pas être modifié pour ces essais.
 
-Ne jamais placer de clé Supabase `service_role`, de mot de passe ou de secret serveur dans le code du navigateur. Seule la clé publique/publishable peut être utilisée côté client, avec RLS correctement configurée.
+Ne jamais placer de clé Supabase `service_role`, de mot de passe ou de secret serveur dans le code du navigateur. Seule une clé publique/publishable peut être utilisée côté client, avec RLS correctement configurée.
