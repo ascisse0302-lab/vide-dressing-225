@@ -716,13 +716,22 @@ async function confirmBuy(id,offerId=null){
  const price=offer?offer.amount:p.price;
  const verificationFee=Math.round(price*.05);
  let order={id:Date.now(),productId:p.id,productTitle:p.title,productImage:p.image||"",productBrand:p.brand||"",productCategory:p.category||"",productCondition:p.state||"",productCity:p.city||"",productDescription:p.desc||"",price,listedPrice:p.price,offerId:offer?.id||null,commissionRate:10,commission:Math.round(price*.10),verificationRate:5,verificationFee,buyerTotal:price+verificationFee,seller:p.seller,sellerPhone:p.sellerPhone||"",buyerName:user.name,buyerPhone:phone,buyerId:user.id||null,address,delivery,paymentMethod,status:"awaiting_payment",date:new Date().toLocaleString("fr-FR")};
- if(user?.id&&p.supabase_id&&p.sellerId){
-  const payload=vd225OrderPayload({...order,productSupabaseId:p.supabase_id,sellerId:p.sellerId,
-   offerSupabaseId:offer?.supabase_id||null,localOrderId:order.id});
-  const {data,error}=await vd225Supabase.from("orders").insert(payload).select("*").single();
-  if(error){alert("La commande n'a pas pu être enregistrée en ligne : "+error.message);return}
-  order=vd225OrderFromRow(data);
- }
+ if(!user?.id||!vd225AuthReady){alert("Connectez-vous à votre compte pour passer une commande.");return}
+ if(!p.supabase_id||!p.sellerId){alert("Cet article est une démonstration locale ou n'est pas encore synchronisé. Vous ne pouvez pas le commander. Choisissez un article publié en ligne par un vendeur approuvé.");return}
+ if(p.sellerId===user.id){alert("Vous ne pouvez pas acheter votre propre article.");return}
+ const {data:createdOrder,error:orderError}=await vd225Supabase.rpc("vd225_create_order",{
+  p_product_id:p.supabase_id,
+  p_offer_id:offer?.supabase_id||null,
+  p_delivery_address:address,
+  p_buyer_phone:phone,
+  p_delivery_method:delivery,
+  p_payment_method:paymentMethod,
+  p_client_ref:String(order.id)
+ });
+ if(orderError){alert("La commande n'a pas pu être enregistrée : "+orderError.message);return}
+ const remoteOrder=Array.isArray(createdOrder)?createdOrder[0]:createdOrder;
+ if(!remoteOrder?.id){alert("Le serveur n'a pas confirmé la création de la commande. Réessayez.");return}
+ order=vd225OrderFromRow(remoteOrder);
  let orders=getOrders();orders.unshift(order);saveOrders(orders);
  if(offer){offer.status="converted_to_order";await saveOffers(getOffers().map(x=>x.id===offer.id?offer:x))}
  notifyUser(order.sellerPhone,"Nouvel achat reçu","Une commande de "+order.productTitle+" a été créée. En attente de confirmation du paiement.",order.id);
