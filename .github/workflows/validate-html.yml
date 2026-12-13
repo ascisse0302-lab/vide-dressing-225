@@ -1,0 +1,42 @@
+name: Validate marketplace HTML
+on:
+  push:
+    branches: [staging-vd225]
+  pull_request:
+    branches: [main]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inline = []
+                  self.current = None
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      self.current = [] if not dict(attrs).get("src") else None
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      self.inline.append("".join(self.current))
+                      self.current = None
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          Path("/tmp/vd225-inline.js").write_text("\n".join(parser.inline), encoding="utf-8")
+          if not parser.inline:
+              raise SystemExit("Aucun script JavaScript intégré trouvé.")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check /tmp/vd225-inline.js
