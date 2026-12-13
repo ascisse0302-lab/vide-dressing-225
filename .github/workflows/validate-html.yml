@@ -50,6 +50,10 @@ jobs:
               "server-side order creation": 'rpc("vd225_create_order"' in html,
               "server-side order transitions": 'rpc("vd225_update_order"' in html,
               "no client-side paid/refunded stock override": 'if((status==="paid"||status==="refunded")&&o.productSupabaseId)' not in html,
+              "official Supabase password recovery": "resetPasswordForEmail" in html and "updateUser({password})" in html,
+              "password recovery event handled": 'event==="PASSWORD_RECOVERY"' in html,
+              "authenticated sign-in": "signInWithPassword" in html,
+              "seller application flow": 'from("seller_applications")' in html and 'status:"pending"' in html,
           }
           for label, passed in checks.items():
               print(("PASS" if passed else "FAIL") + ": " + label)
