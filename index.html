@@ -160,6 +160,11 @@ const VD225_SUPABASE_URL="https://lwsjenfurlbklvehskab.supabase.co";
 const VD225_SUPABASE_KEY="sb_publishable_bz76d_N7rEtZNTcJX-NeCg_3tHAFwtv";
 const vd225Supabase=window.supabase.createClient(VD225_SUPABASE_URL,VD225_SUPABASE_KEY);
 let vd225AuthReady=false;
+// Écouter la récupération dès la création du client : Supabase peut émettre
+// PASSWORD_RECOVERY pendant la restauration de session, avant le chargement de l'interface.
+vd225Supabase.auth.onAuthStateChange((event)=>{
+ if(event==="PASSWORD_RECOVERY") setTimeout(()=>showUpdatePassword(),250);
+});
 async function vd225LoadProfile(authUser){
  let {data,error}=await vd225Supabase.from("profiles").select("*").eq("id",authUser.id).maybeSingle();
  if(error) throw error;
@@ -190,15 +195,13 @@ async function vd225InitAuth(){
   vd225AuthReady=true;
   if(data.session){try{await vd225SyncProducts();await vd225SyncOffers();await vd225SyncOrders();await vd225SyncFavorites();await vd225SyncNotifications()}catch(e){console.error("Synchronisation des données:",e)}}
   render();
-  vd225Supabase.auth.onAuthStateChange(async(event,session)=>{
-   if(session){try{await vd225LoadProfile(session.user);await vd225SyncProducts();await vd225SyncOffers();await vd225SyncOrders();await vd225SyncFavorites();await vd225SyncNotifications()}catch(e){console.error(e)}
-    if(event==="PASSWORD_RECOVERY")setTimeout(showUpdatePassword,250);
-   }
-   else{user=null;sellerStatus="none";save();syncAuthNav()}
-  });
+  // Secours pour les liens de récupération qui reviennent avec type=recovery dans l'URL.
+  const recoveryUrl=new URL(window.location.href);
+  if(recoveryUrl.searchParams.get("type")==="recovery"||new URLSearchParams(recoveryUrl.hash.slice(1)).get("type")==="recovery"){
+   setTimeout(()=>showUpdatePassword(),300);
+  }
  }catch(e){user=null;sellerStatus="none";save();syncAuthNav();console.error("Supabase Auth:",e);alert("Connexion Supabase : "+(e.message||"erreur"))}
 }
-
 vd225InitAuth();
 
 // --- Synchronisation en ligne des produits (première étape de la migration) ---
