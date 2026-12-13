@@ -333,7 +333,7 @@ let sellerHomeView=1;
 let sellerStatus=localStorage.getItem("vd225_seller")||"none";
 let user=JSON.parse(localStorage.getItem("vd225_user")||"null");
 let adminAuthenticated=false;
-if(sellerStatus==="pending"){sellerStatus="approved";if(user)user.role="seller";localStorage.setItem("vd225_seller","approved");localStorage.setItem("vd225_user",JSON.stringify(user));}
+// Le statut vendeur provient exclusivement du profil Supabase après authentification.
 function save(){localStorage.setItem("vd225_items",JSON.stringify(items));localStorage.setItem("vd225_favs",JSON.stringify(favorites));localStorage.setItem("vd225_seller",sellerStatus);localStorage.setItem("vd225_user",JSON.stringify(user));}
 function syncAuthNav(){
  document.body.classList.toggle("connected",!!user);
