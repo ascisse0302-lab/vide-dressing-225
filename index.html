@@ -256,7 +256,7 @@ async function vd225SaveProductOnline(product){
 }
 async function vd225SyncProducts(){
  if(!user?.id||!vd225AuthReady)return;
- const {data,error}=await vd225Supabase.from("products").select("*").eq("status","available").order("created_at",{ascending:false});
+ const {data,error}=await vd225Supabase.from("products").select("*").or("status.eq.available,seller_id.eq."+user.id).order("created_at",{ascending:false});
  if(error)throw error;
  const remote=(data||[]).map(vd225ProductFromRow);
  const remoteIds=new Set(remote.map(p=>String(p.id)));
