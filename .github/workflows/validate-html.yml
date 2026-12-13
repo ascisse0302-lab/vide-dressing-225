@@ -40,3 +40,19 @@ jobs:
           PY
       - name: Check JavaScript syntax
         run: node --check /tmp/vd225-inline.js
+      - name: Check staging order and inventory safeguards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          checks = {
+              "staging Supabase endpoint": "https://lwsjenfurlbklvehskab.supabase.co" in html,
+              "server-side order creation": 'rpc("vd225_create_order"' in html,
+              "server-side order transitions": 'rpc("vd225_update_order"' in html,
+              "no client-side paid/refunded stock override": 'if((status==="paid"||status==="refunded")&&o.productSupabaseId)' not in html,
+          }
+          for label, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + label)
+          if not all(checks.values()):
+              raise SystemExit(1)
+          PY
