@@ -62,3 +62,11 @@ jobs:
           if not all(checks.values()):
               raise SystemExit(1)
           PY
+
+      - name: Package test version
+        uses: actions/upload-artifact@v4
+        with:
+          name: vide-dressing-225-test
+          path: index.html
+          if-no-files-found: error
+          retention-days: 14
